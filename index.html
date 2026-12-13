@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your Name’s digital home</title>
+<meta name="claude:search" content="A starter personal website and blog with a short introduction, a few links, and a dated list of essays. Readers open essays from a foldable timeline; the owner writes, drafts and publishes posts in a built-in editor. Minimal text-first layout, a digital garden style home page.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#222326;--soft:#5f6166;--link:#0433ff;--line:#e4e4e6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.7 Inter,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.005em}
+p{color:var(--soft)}
+strong{color:var(--ink);font-weight:500}
+main{max-width:560px;margin:32px auto;padding:32px clamp(22px,6vw,44px) 40px;background:var(--bg)}
+@media (max-width:680px){main{margin:16px 12px}}
+h1{font-size:1.75rem;font-weight:500;letter-spacing:-.02em;line-height:1.25;margin:64px 0 12px}
+a{color:var(--link);text-underline-offset:3px}
+a{text-decoration-thickness:1px}
+nav{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:.95rem;font-weight:500;padding-bottom:20px;border-bottom:1px solid var(--line)}
+nav a{color:var(--soft);text-decoration:none}
+nav a:hover{color:var(--ink)}
+.tl{position:relative;margin-top:48px}
+.tl::before{content:"";position:absolute;left:9px;top:22px;bottom:0;width:2px;background:var(--link)}
+.row{position:relative;display:block;box-sizing:border-box;width:100%;padding:10px 10px 10px 56px;line-height:24px;border:0;border-radius:10px;background:none;font:inherit;text-align:left;color:var(--ink);text-decoration:none;cursor:pointer}
+.row::before{content:"";position:absolute;left:30px;top:18px;width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 14%,#fff)}
+.es .row{padding-left:80px}
+.es .row::before{left:54px}
+button.row::after{content:"";display:inline-block;width:6px;height:6px;margin-left:10px;border:solid var(--soft);border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg);transition:transform .4s}
+button.row[aria-expanded=false]::after{transform:rotate(-45deg)}
+.year{font-weight:500;font-size:1.15rem}
+.year::before{left:3px;top:15px;background:#fff;border:3px solid var(--link);box-shadow:none}
+.br{position:relative;padding:14px 0}
+.br::before{content:"";position:absolute;left:calc(var(--x) + 24px);top:21px;bottom:21px;width:2px;background:var(--c)}
+.br>svg{position:absolute;left:var(--x);width:26px;height:22px;fill:none;stroke:var(--c);stroke-width:2}
+.br>svg:first-child{top:0}
+.br>svg:last-child{bottom:0;transform:scaleY(-1)}
+.mo{--x:9px}
+.es{--x:33px}
+.mo>.row{color:var(--soft);font-weight:500}
+.row{-webkit-tap-highlight-color:transparent}
+.fold{display:grid;grid-template-rows:1fr;transition:grid-template-rows .4s ease,opacity .4s ease}
+.fold>div{min-height:0;overflow:hidden}
+[aria-expanded=false]+.fold{grid-template-rows:0fr;opacity:0}
+@media (prefers-reduced-motion:reduce){.fold,button.row::after{transition:none}}
+ul{list-style:none;padding:0;margin:0}
+li{padding:5px 0}
+small{color:var(--soft);white-space:nowrap}
+.b{font:inherit;font-size:.85rem;padding:5px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);cursor:pointer;text-decoration:none}
+.b.go{background:var(--link);border-color:var(--link);color:#fff}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}
+.tools{position:sticky;top:env(safe-area-inset-top,0px);background:#fff;padding:8px 0;border-bottom:1px solid var(--line);z-index:2}
+.title{width:100%;border:0;outline:0;font:500 1.9rem/1.3 Inter,Arial,sans-serif;color:var(--ink);padding:0;margin-top:24px}
+.prose{min-height:240px;outline:0;overflow-wrap:break-word}
+.prose:empty::before{content:"Tell your story";color:#9a9ca1}
+.prose h2,.prose h3{font-weight:500;line-height:1.35;margin:32px 0 8px}
+.prose blockquote{margin:24px 0;padding-left:18px;border-left:3px solid var(--link);font-size:1.1rem}
+.prose img{max-width:100%;height:auto;border-radius:12px}
+.prose li{list-style:disc;margin-left:20px}
+.b{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:36px;line-height:1;white-space:nowrap;transition:background .15s,border-color .15s,transform .1s}
+.b:hover{background:#f2f2f3}.b.go:hover{background:#0329cc}.b:active{transform:scale(.97)}
+.b:focus-visible,.pop button:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.b:disabled{opacity:.55;cursor:wait}
+.bar{align-items:center}.b[hidden]{display:none}
+.head{justify-content:space-between;gap:12px}
+.seg{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:11px}
+.seg .b{height:30px;border-color:transparent}
+.seg .b[aria-pressed=true]{border-color:transparent;background:#eef1ff}
+.busy::before{content:"";display:inline-block;width:10px;height:10px;margin-right:8px;border:2px solid;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite}
+.menu{position:relative}
+.pop{position:absolute;top:calc(100% + 6px);left:0;min-width:220px;padding:6px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px #0000001f;z-index:5;opacity:0;visibility:hidden;transform:translateY(-6px);transition:.18s}
+.open>.pop{opacity:1;visibility:visible;transform:none}
+.pop button{font:inherit;font-size:.9rem;border:0;background:none;color:var(--ink);padding:8px 10px;border-radius:8px;cursor:pointer;text-align:left}
+.pop>button{display:block;width:100%}.pop button:hover{background:#f2f2f3}
+.opt{display:flex;gap:4px;animation:rise .2s}.opt>:first-child{flex:1;min-width:0}
+.opt [aria-selected=true]{color:var(--link);font-weight:500}
+.pop input{font:inherit;font-size:.9rem;min-width:0;width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:8px}
+dialog{width:min(560px,calc(100% - 32px));max-height:85vh;padding:24px;border:1px solid var(--line);border-radius:16px;color:var(--ink);box-shadow:0 24px 64px #0003}
+dialog[open]{animation:rise .22s}dialog::backdrop{background:#22232666}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));translate:-50% 0;padding:10px 16px;border-radius:10px;background:var(--ink);color:#fff;font-size:.9rem;z-index:9;animation:rise .25s}
+.toast.bad{background:#b3261e}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition:none!important}}
+.field{display:block;box-sizing:border-box;width:100%;margin-top:12px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;color:var(--ink);resize:vertical}
+.cover{display:block;width:100%;max-height:300px;object-fit:cover;border-radius:12px;margin:16px 0}
+.coverwrap{position:relative;margin:16px 0}.coverwrap .cover{margin:0}
+.coverwrap .x{position:absolute;top:10px;right:10px;width:32px;height:32px;padding:0;border-radius:50%;box-shadow:0 2px 10px #0003}
+.lead{font-size:1.1rem}
+.chip{display:inline-block;padding:1px 8px;border:1px solid var(--line);border-radius:8px;font-size:.8rem;color:var(--soft)}
+.post{display:flex;gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}.post>div:last-child{flex:1;min-width:0}.post p{margin:4px 0}.post small{white-space:normal}.post .bar{margin:10px 0 0}
+.thumb{flex:none;width:72px;height:72px;object-fit:cover;border-radius:10px;background:#f2f2f3}
+.b[aria-pressed=true],.pop button[aria-pressed=true]{border-color:var(--link);color:var(--link)}
+footer{margin-top:96px;color:var(--soft);font-size:.95rem}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="#home">Home</a><!-- Hidden for now: <a href="#projects">Projects</a><a href="#bookshelf">Bookshelf</a> --><a href="#studio" id="studio" hidden>Posts</a><a href="#write" id="write" hidden>Write</a></nav>
+<div id="view"></div>
+<footer>Write to me at you@example.com</footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.5.0/dist/purify.min.js"></script>
+<script>
+(()=>{
+const owner=location.hostname.split(".")[0], repo=owner+".github.io", base="https://api.github.com/repos/"+owner+"/"+repo;
+let token=localStorage.getItem("gh"), data={posts:{},settings:{}}, queue=Promise.resolve();
+const drafts=JSON.parse(localStorage.getItem("drafts")||"{}"), subs=[];
+const api=async(path,opt={})=>{const r=await fetch(base+path,{cache:"no-store",...opt,headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json"}});
+ if(!r.ok&&r.status!==404)throw new Error("GitHub said "+r.status);return r.status===404?null:r.json()};
+const enc=bytes=>{let s="";for(let i=0;i<bytes.length;i+=8192)s+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(s)};
+const dec=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,"")),c=>c.charCodeAt(0)));
+async function pull(){
+ if(!token){const r=await fetch("data.json?t="+Date.now());if(!r.ok)throw new Error("data.json is missing");data=await r.json();return}
+ const f=await api("/contents/data.json");if(!f)return;
+ data=JSON.parse(dec(f.content||(await api("/git/blobs/"+f.sha)).content));return f.sha}
+const store=c=>c==="drafts"?drafts:(data[c]||={});
+const docSnap=(c,id)=>{const v=store(c)[id];return{id,exists:!!v,data:()=>structuredClone(v),metadata:{fromCache:false}}};
+const snap=s=>s.id?docSnap(s.c,s.id):{docs:Object.keys(store(s.c)).map(id=>docSnap(s.c,id))};
+const emit=()=>subs.forEach(s=>s.cb(snap(s)));
+function write(c,change){
+ const job=queue.then(async()=>{
+  if(c==="drafts"){change(drafts);localStorage.setItem("drafts",JSON.stringify(drafts))}
+  else{const sha=await pull();change(store(c));
+   const r=await api("/contents/data.json",{method:"PUT",body:JSON.stringify({message:"Update blog",sha,content:enc(new TextEncoder().encode(JSON.stringify(data,null,1)))})});
+   if(!r)throw new Error("No permission to write to the repository")}
+  emit()});
+ queue=job.catch(()=>{});return job}
+const listen=(c,id)=>(cb,fail)=>{const s={c,id,cb};subs.push(s);ready.then(()=>cb(snap(s)),fail)};
+const db={collection:c=>({onSnapshot:listen(c)}),doc:path=>{const [c,id]=path.split("/");return{
+ get:async()=>{if(c!=="drafts")await pull();return docSnap(c,id)},
+ set:v=>write(c,o=>o[id]=v),update:v=>write(c,o=>o[id]={...o[id],...v}),delete:()=>write(c,o=>delete o[id]),
+ onSnapshot:listen(c,id)}}};
+const assets={upload:async file=>{const name=Date.now()+"-"+file.name.replace(/[^\w.-]/g,"-");
+ const r=await api("/contents/images/"+name,{method:"PUT",body:JSON.stringify({message:"Add image",content:enc(new Uint8Array(await file.arrayBuffer()))})});
+ if(!r)throw new Error("No permission to upload");return{url:r.content.download_url}}};
+async function login(){
+ if(location.hash==="#logout"){localStorage.removeItem("gh");token=null;location.hash="";return}
+ if(location.hash!=="#admin")return;
+ const t=prompt("Paste your GitHub token");if(!t)return;token=t.trim();
+ try{const r=await api("");if(!r?.permissions?.push)throw new Error("This token can’t write");localStorage.setItem("gh",token)}
+ catch(e){token=null;alert(e.message)}
+ location.hash="studio"}
+let ready;
+const started=login().then(()=>{ready=pull();return ready.catch(()=>{})});
+addEventListener("hashchange",()=>{if(["#admin","#logout"].includes(location.hash))location.reload()});
+window.claude={use:async n=>{await started;return{db,assets,user:{canEdit:async()=>!!token}}[n]||null}};
+})();
+</script>
+<script>
+const view=document.getElementById("view");
+const paras=a=>a.map(p=>`<p>${p}</p>`).join("");
+const curve='<svg viewBox="0 0 26 22" aria-hidden="true"><path d="M1 0C1 14 25 8 25 22"/></svg>';
+const closed=new Set();
+function fold(key,cls,label,inner){
+ const open=!closed.has(key);
+ return `<button type="button" class="row ${cls}" data-k="${key}" aria-expanded="${open}">${label}</button><div class="fold"${open?"":" inert"}><div>${inner}</div></div>`;
+}
+function timeline(a){
+ const sorted=[...a].sort((x,y)=>y.date.localeCompare(x.date)), colors=["#e07400","#e8655a","#0f8a68"];
+ const months=[...new Set(sorted.map(e=>e.date.slice(0,7)))];
+ const month=m=>{
+  const posts=sorted.filter(e=>e.date.startsWith(m)).map(e=>`<a class="row" href="#${e.id}">${esc(e.title)}</a>`).join("");
+  const name=new Date(m+"-15T12:00").toLocaleDateString("en-GB",{month:"long"});
+  return `<div class="br mo" style="--c:${colors[months.indexOf(m)%3]}">${curve}`+fold(m,"name",name,`<div class="br es">${curve}${posts}${curve}</div>`)+curve+"</div>";
+ };
+ return '<div class="tl">'+[...new Set(months.map(m=>m.slice(0,4)))].map(y=>fold(y,"year",y,months.filter(m=>m.startsWith(y)).map(month).join(""))).join("")+"</div>";
+}
+document.addEventListener("click",ev=>{
+ const b=ev.target.closest("button[data-k]"); if(!b) return;
+ const open=b.getAttribute("aria-expanded")!=="true";
+ b.setAttribute("aria-expanded",open);
+ b.nextElementSibling.inert=!open;
+ closed[open?"delete":"add"](b.dataset.k);
+});
+const esc=t=>String(t??"").replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const clean=h=>window.DOMPurify?DOMPurify.sanitize(h||"",{FORBID_TAGS:["style","form","input","button"],FORBID_ATTR:["style","class","id"]}):esc(h);
+let db,assets,admin=false,live=[],drafts=[],work={},busy=false,filter="all",ready=false;
+let lists={topics:["Life","Tech","Philosophy","Books"],tags:[]},loaded={};
+const today=()=>new Date().toLocaleDateString("en-CA"), now=()=>new Date().toISOString();
+const nice=d=>d?new Date(d.length>10?d:d+"T12:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}):"unknown";
+const pic=(u,c)=>u&&/^(\/_blob\/|https:\/\/)/.test(u)?`<img class="${c}" src="${esc(u)}" alt="">`:"";
+const article=e=>`<h1>${esc(e.title||"Untitled")}</h1>${e.excerpt?`<p class="lead">${esc(e.excerpt)}</p>`:""}<p><small>${e.author?esc(e.author)+", ":""}${nice(e.date)}, ${esc(e.topic)}</small></p>${pic(e.cover,"cover")}<div class="prose">${clean(e.html)}</div><p>${(e.tags||[]).map(t=>`<span class="chip">${esc(t)}</span>`).join(" ")}</p>`;
+const home=()=>`<h1>Your Name</h1><p>This is my corner of the internet.</p>${live.length?timeline(live):'<p>No posts yet.</p>'}`;
+const pages={projects:["Projects",["Project one.","Project two."]],bookshelf:["Bookshelf",["A book you love."]]};
+const closeMenus=()=>document.querySelectorAll(".menu.open").forEach(m=>m.classList.remove("open"));
+document.addEventListener("click",ev=>{if(!ev.target.closest(".menu"))closeMenus()});
+document.addEventListener("keydown",ev=>{if(ev.key==="Escape")closeMenus()});
+function toast(t,bad){document.querySelector(".toast")?.remove();if(!t)return;const d=document.createElement("div");d.className="toast"+(bad?" bad":"");d.setAttribute("role","status");d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),4000)}
+function modal(html){const d=document.createElement("dialog");d.innerHTML=html+'<div class="bar"></div>';document.body.append(d);d.onclose=()=>d.remove();d.showModal();return d}
+function button(d,text,cls,fn){const b=document.createElement("button");b.type="button";b.className="b "+cls;b.textContent=text;b.onclick=fn;d.lastElementChild.append(b)}
+const preview=p=>{const d=modal(article(p));button(d,"Close preview","",()=>d.close())};
+const ask=(text,ok)=>new Promise(res=>{const d=modal(`<p>${esc(text)}</p>`);let yes=false;button(d,"Cancel","",()=>d.close());button(d,ok,"go",()=>{yes=true;d.close()});d.addEventListener("close",()=>res(yes))});
+async function mutate(btn,label,job,done){
+ if(busy)return false; if(!db){toast("Saving isn’t available in this view.",true);return false}
+ busy=true;const old=btn.textContent;btn.disabled=true;btn.classList.add("busy");btn.textContent=label;
+ try{await job();toast(done);return true}catch(e){toast("That didn’t work: "+e.message,true);return false}
+ finally{busy=false;btn.disabled=false;btn.classList.remove("busy");btn.textContent=old}
+}
+function invalid(p){const t=document.createElement("div");t.innerHTML=clean(p.html);
+ const miss=[!p.title?.trim()&&"title",!p.excerpt?.trim()&&"excerpt",!p.topic&&"category",!t.textContent.trim()&&!t.querySelector("img")&&"content"].filter(Boolean);
+ return miss.length?"Add a "+miss.join(", ")+" before publishing.":""}
+async function unchanged(key,from,stamp){const d=await db.doc(from+"/"+key).get();if(!d.exists||d.data().updatedAt!==stamp)throw new Error("This post changed somewhere else. Copy your edits and reopen it.")}
+async function put(p,key,to,from){
+ if(from)await unchanged(key,from,p.updatedAt);
+ const {id,key:_,...data}=p;data.updatedAt=now();data.createdAt||=data.updatedAt;
+ await db.doc(to+"/"+key).set(data);Object.assign(p,{updatedAt:data.updatedAt,createdAt:data.createdAt});
+ if(from&&from!==to)await db.doc(from+"/"+key).delete();
+}
+async function remove(btn,p,from){
+ if(!await ask(`Delete “${p.title||"Untitled"}”? It will be removed from the dashboard${from==="posts"?" and the public site":""}. This can’t be undone.`,"Delete post"))return false;
+ return mutate(btn,"Deleting…",()=>db.doc(from+"/"+p.id).delete(),"Post deleted");
+}
+function studio(){
+ const all=[...drafts.map(p=>({...p,s:"Draft"})),...live.map(p=>({...p,s:"Published"}))].sort((a,b)=>String(b.updatedAt).localeCompare(String(a.updatedAt)));
+ const rows=all.filter(p=>filter==="all"||p.s===filter);
+ view.innerHTML=`<h1>Posts</h1><div class="bar head"><div class="seg" role="group" aria-label="Filter posts">${["all","Published","Draft"].map(f=>`<button class="b" data-f="${f}" aria-pressed="${f===filter}">${f==="all"?"All":f==="Draft"?"Drafts":f}</button>`).join("")}</div><a class="b go" href="#write">Create Post</a></div>`+
+ (rows.map(p=>`<div class="post">${pic(p.cover,"thumb")||'<div class="thumb"></div>'}<div><strong>${esc(p.title||"Untitled")}</strong> <span class="chip">${p.s}</span><p>${esc(p.excerpt||"No excerpt yet.")}</p><small>${esc([p.topic,...(p.tags||[])].join(", "))}<br>By ${esc(p.author||"unknown")}<br>Created ${nice(p.createdAt)}, updated ${nice(p.updatedAt)}</small><div class="bar"><a class="b" href="#edit-${esc(p.id)}">Edit</a>${[["view","Preview"],["flip",p.s==="Draft"?"Publish":"Unpublish"],["del","Delete"]].map(a=>`<button class="b" data-a="${a[0]}" data-id="${esc(p.id)}">${a[1]}</button>`).join("")}</div></div></div>`).join("")||`<p>${ready?(filter==="all"?"No posts yet. Create your first one.":"No "+filter.toLowerCase()+" posts."):"Loading posts…"}</p>`);
+ view.onclick=async ev=>{const b=ev.target.closest("button");if(!b)return;const d=b.dataset;
+  if(d.f){filter=d.f;return studio()}
+  const p=all.find(x=>x.id===d.id);if(!p)return;const {s,...post}=p, from=s==="Draft"?"drafts":"posts";
+  if(d.a==="view")preview(post);
+  if(d.a==="del"&&await remove(b,post,from))delete work[p.id];
+  if(d.a==="flip"){const to=from==="drafts"?"posts":"drafts",err=to==="posts"&&invalid(post);if(err)return toast(err,true);
+   if(await mutate(b,"Saving…",()=>put(post,p.id,to,from),to==="posts"?"Published":"Moved to drafts"))delete work[p.id]}};
+}
+function options(root,name,p,onPick){
+ let edit=null,sure=null;const multi=name==="tags", pop=root.lastElementChild;
+ const draw=()=>{const l=lists[name];root.firstElementChild.textContent=(multi?`Tags (${p.tags.length})`:p.topic||"Category")+" ▾";
+  pop.innerHTML=l.map((t,i)=>edit===i?`<form class="opt" data-e="${i}"><input value="${esc(t)}" maxlength="30" aria-label="Name"><button>Save</button></form>`:`<div class="opt"><button type="button" data-pick="${i}" aria-pressed="${multi?p.tags.includes(t):p.topic===t}">${esc(t)}</button><button type="button" data-edit="${i}">Edit</button><button type="button" data-rm="${i}">${sure===i?"Sure?":"Remove"}</button></div>`).join("")+`<form class="opt" data-e="-1"><input placeholder="New ${multi?"tag":"category"}" aria-label="New option" maxlength="30"><button>Add</button></form>`};
+ const save=async(list,from,to)=>{if(!db||!loaded[name])return toast("Options can’t be changed right now.",true);
+  try{await db.doc("settings/"+name).set({list});lists[name]=list;
+   if(from){const swap=x=>multi?{tags:(x.tags||[]).map(t=>t===from?to:t)}:{topic:x.topic===from?to:x.topic};
+    for(const [c,a] of [["posts",live],["drafts",drafts]])for(const x of a)if(multi?x.tags?.includes(from):x.topic===from)await db.doc(c+"/"+x.id).update(swap(x));Object.assign(p,swap(p))}
+   edit=sure=null;draw();toast("Options updated")}catch(e){toast("Couldn’t update: "+e.message,true)}};
+ pop.onclick=ev=>{ev.stopPropagation();const d=ev.target.dataset,l=lists[name];
+  if(d.pick){const t=l[d.pick];if(multi)p.tags=p.tags.includes(t)?p.tags.filter(x=>x!==t):[...p.tags,t];else{p.topic=t;closeMenus()}draw();onPick()}
+  else if(d.edit){edit=+d.edit;draw();pop.querySelector("input").focus()}
+  else if(d.rm){const i=+d.rm;if(!multi&&l.length<2)return toast("Keep at least one category.",true);if(sure!==i){sure=i;return draw()}
+   if(multi)p.tags=p.tags.filter(x=>x!==l[i]);save(l.filter((_,n)=>n!==i))}};
+ pop.onsubmit=ev=>{ev.preventDefault();const i=+ev.target.dataset.e,l=lists[name],v=ev.target.querySelector("input").value.trim();
+  if(!v||l.some((t,n)=>n!==i&&t.toLowerCase()===v.toLowerCase()))return toast("Enter a new, unique name.",true);
+  i<0?save([...l,v]):save(l.map((t,n)=>n===i?v:t),l[i],v)};
+ draw();
+}
+function editor(id){
+ const isLive=live.some(e=>e.id===id), from=id?(isLive?"posts":"drafts"):"";
+ const p=work[id]||={title:"",excerpt:"",author:"",cover:"",topic:lists.topics[0],date:today(),html:"",...[...drafts,...live].find(e=>e.id===id)};
+ p.tags=[...(p.tags||[])];
+ const key=id||(p.key||="p"+Date.now().toString(36));
+ const tools=[["Text","formatBlock","p"],["Heading","formatBlock","h2"],["Subheading","formatBlock","h3"],["Bold","bold"],["Italic","italic"],["Quote","formatBlock","blockquote"],["List","insertUnorderedList"],["Numbered","insertOrderedList"],["Link","link"],["Image","image"]];
+ const menu=(i,label)=>`<div class="menu" id="${i}"><button type="button" class="b" aria-haspopup="true">${label}</button><div class="pop"></div></div>`;
+ view.innerHTML=`<p><a href="#studio">Back to posts</a></p><input class="title" placeholder="Title" aria-label="Title">
+ <textarea class="field" rows="2" placeholder="Short description" aria-label="Excerpt"></textarea><input class="field" placeholder="Author" aria-label="Author">
+ <div class="bar">${menu("topics","")}${menu("tags","")}<input class="b" type="date" aria-label="Date"><button type="button" class="b" id="cov">Cover image</button>${menu("acts","Actions ▾")}</div><div id="covbox"></div>
+ <div class="bar tools">${tools.map((t,i)=>`<button type="button" class="b" data-i="${i}">${t[0]}</button>`).join("")}<span id="linkbox" hidden><input class="b" placeholder="https://" aria-label="Link"> <button type="button" class="b">Add link</button></span><input type="file" accept="image/*" hidden></div>
+ <div class="prose" contenteditable="true" role="textbox" aria-label="Post text"></div>`;
+ const $=q=>view.querySelector(q), title=$(".title"), ex=$("textarea"), author=$('[aria-label=Author]'), date=$("[type=date]"), body=$("[contenteditable]"), file=$("[type=file]"), box=$("#linkbox"), act=$("#acts>button");
+ $("#acts .pop").innerHTML=[["pub",isLive?"Update":"Publish"],["save",isLive?"Unpublish to draft":"Save Draft"],["peek","Preview"],["del","Delete"]].map(a=>`<button type="button" id="${a[0]}">${a[1]}</button>`).join("");
+ title.value=p.title;ex.value=p.excerpt;author.value=p.author;date.value=p.date;body.innerHTML=clean(p.html);
+ const keep=()=>Object.assign(p,{title:title.value,excerpt:ex.value,author:author.value,date:date.value||today(),html:body.innerHTML});
+ view.oninput=ev=>{if(!ev.target.closest(".pop"))keep()};
+ view.querySelectorAll(".menu>[aria-haspopup]").forEach(b=>b.onclick=()=>{const m=b.parentElement,on=!m.classList.contains("open");closeMenus();m.classList.toggle("open",on);b.setAttribute("aria-expanded",on)});
+ options($("#topics"),"topics",p,keep);options($("#tags"),"tags",p,keep);
+ let range,forCover=false;
+ const mark=()=>{const s=getSelection();range=s.rangeCount&&body.contains(s.anchorNode)?s.getRangeAt(0).cloneRange():null};
+ const run=(c,v)=>{body.focus();if(range){const s=getSelection();s.removeAllRanges();s.addRange(range)}document.execCommand(c,false,v);keep()};
+ const pickFile=c=>{if(!assets)return toast("Image upload isn’t available in this view.",true);forCover=c;file.click()};
+ view.querySelectorAll("[data-i]").forEach(b=>{b.onmousedown=ev=>ev.preventDefault();b.onclick=()=>{const [,c,v]=tools[b.dataset.i];mark();
+  if(c==="link"){box.hidden=false;box.firstElementChild.focus()}else if(c==="image")pickFile(false);else run(c,v)}});
+ const drawCover=()=>{const img=pic(p.cover,"cover");$("#covbox").innerHTML=img&&`<div class="coverwrap">${img}<button type="button" class="b x" aria-label="Remove cover image" title="Remove cover image"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`;
+  $("#cov").textContent=img?"Change cover":"Cover image"};
+ $("#covbox").onclick=ev=>{if(!ev.target.closest("button"))return;p.cover="";drawCover();toast("Cover removed. Save to keep the change.")};
+ drawCover();
+ $("#cov").onclick=()=>pickFile(true);
+ box.lastElementChild.onclick=()=>{const u=box.firstElementChild.value.trim();if(!/^https?:\/\//.test(u))return toast("Start the link with https://",true);
+  range&&!range.collapsed?run("createLink",u):run("insertHTML",`<a href="${esc(u)}">${esc(u)}</a>`);box.hidden=true};
+ file.onchange=async()=>{const f=file.files[0];if(!f)return;toast("Uploading image…");
+  try{const {url}=await assets.upload(f);if(forCover){p.cover=url;drawCover()}else run("insertHTML",`<img src="${esc(url)}" alt=""><p><br></p>`);toast("Image added")}catch(e){toast("Upload failed: "+e.message,true)}file.value=""};
+ body.onpaste=ev=>{ev.preventDefault();document.execCommand("insertText",false,ev.clipboardData.getData("text/plain"))};
+ const store=async(to,label,done,dest)=>{keep();closeMenus();const err=to==="posts"&&invalid(p);if(err)return toast(err,true);
+  if(await mutate(act,label,()=>put(p,key,to,from),done)){if(dest||!id){delete work[id];location.hash=dest||"edit-"+key}}};
+ $("#pub").onclick=()=>store("posts","Publishing…",isLive?"Post updated":"Published","studio");
+ $("#save").onclick=()=>store("drafts","Saving…",isLive?"Moved to drafts":"Draft saved",isLive?"studio":"");
+ $("#peek").onclick=()=>{keep();closeMenus();preview(p)};
+ $("#del").onclick=async()=>{closeMenus();if(id&&!await remove(act,{...p,id},from))return;delete work[id];location.hash="studio"};
+}
+function show(){
+ const key=location.hash.slice(1), e=live.find(x=>x.id===key);
+ view.oninput=view.onclick=null;
+ if(admin&&key==="studio")studio();
+ else if(admin&&key==="write")editor("");
+ else if(admin&&key.startsWith("edit-")){const id=key.slice(5);
+  if(work[id]||[...drafts,...live].some(x=>x.id===id))editor(id);else view.innerHTML='<p>Loading post…</p><p><a href="#studio">Back to posts</a></p>'}
+ else if(e)view.innerHTML=article(e)+'<p><a href="#home">Back to all essays</a></p>';
+ else if(Object.hasOwn(pages,key))view.innerHTML=`<h1>${pages[key][0]}</h1>${paras(pages[key][1])}`;
+ else view.innerHTML=home();
+}
+addEventListener("hashchange",()=>{document.querySelectorAll("dialog").forEach(d=>d.close());show();scrollTo(0,0)});show();
+(async()=>{
+ if(!window.claude?.use)return;
+ const user=await claude.use("user"); db=await claude.use("db"); assets=await claude.use("assets");
+ admin=!!(await user?.canEdit());
+ document.getElementById("studio").hidden=document.getElementById("write").hidden=!admin;
+ show();
+ const refresh=()=>{if(!view.querySelector(".title"))show()};
+ const read=s=>s.docs.map(d=>({...d.data(),id:d.id})).filter(e=>/^\d{4}-\d\d-\d\d$/.test(e.date));
+ const fail=e=>toast("Couldn’t load posts: "+e.message,true);
+ for(const n of ["topics","tags"])db?.doc("settings/"+n).onSnapshot(d=>{loaded[n]=!d.metadata?.fromCache||d.exists;if(d.exists)lists[n]=[...d.data().list]},fail);
+ db?.collection("posts").onSnapshot(s=>{live=read(s);ready=true;refresh()},fail);
+ if(admin)db?.collection("drafts").onSnapshot(s=>{drafts=read(s);refresh()},fail);
+})();
+</script>
+</body>
+</html>
