@@ -187,6 +187,29 @@ dialog>.bar{flex:none;margin:0;padding:12px 20px;border-top:1px solid var(--line
 .rowacts [data-l=Publish]:hover,.rowacts [data-l=Publish]:focus-visible{background:#e5f7f3;color:#0b8a75}
 .rowacts [data-l=Unpublish]:hover,.rowacts [data-l=Unpublish]:focus-visible{background:#fff1e2;color:#c25e00}
 .rowacts [data-a=del]:hover,.rowacts [data-a=del]:focus-visible{background:#fdeaee;color:#d12f4a}
+#topics>button::before,
+#tags>button::before,
+.datebtn::before,
+#cov::before,
+#acts>button::before{width:16px;height:16px}
+#topics>button::before{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Crect%20x%3D%272%27%20y%3D%272%27%20width%3D%279%27%20height%3D%279%27%20rx%3D%273%27/%3E%3Crect%20x%3D%272%27%20y%3D%2713%27%20width%3D%279%27%20height%3D%279%27%20rx%3D%273%27/%3E%3Crect%20x%3D%2713%27%20y%3D%272%27%20width%3D%279%27%20height%3D%279%27%20rx%3D%273%27/%3E%3Crect%20x%3D%2713%27%20y%3D%2713%27%20width%3D%279%27%20height%3D%279%27%20rx%3D%273%27/%3E%3C/svg%3E")}
+#tags>button::before{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M3%204a1%201%200%200%201%201-1h8a2%202%200%200%201%201.400.6l8%208a2%202%200%200%201%200%202.800l-7%207a2%202%200%200%201-2.800%200l-8-8A2%202%200%200%201%203%2012zM8%206a2%202%200%201%200%200%204a2%202%200%201%200%200-4z%27/%3E%3C/svg%3E")}
+.datebtn::before{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M8%202a1%201%200%200%201%201%201v1h6V3a1%201%200%201%201%202%200v1h1a3%203%200%200%201%203%203v12a3%203%200%200%201-3%203H6a3%203%200%200%201-3-3V7a3%203%200%200%201%203-3h1V3a1%201%200%200%201%201-1zM5%2010v9a1%201%200%200%200%201%201h12a1%201%200%200%200%201-1v-9zM7%2012h4v4H7z%27/%3E%3C/svg%3E")}
+#cov::before{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M6%203h12a3%203%200%200%201%203%203v12a3%203%200%200%201-3%203H6a3%203%200%200%201-3-3V6a3%203%200%200%201%203-3zM8.500%207a2%202%200%201%200%200%204a2%202%200%201%200%200-4zM5%2018h14v-3l-4-4-5%205-2-2-3%203z%27/%3E%3C/svg%3E")}
+#acts>button::before{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M13.500%202%204%2013.500h6.500L10%2022l10-12h-6.500z%27/%3E%3C/svg%3E")}
+#acts>button{gap:7px}
+#acts>button::before{content:"";flex:none;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+#acts>button::after{content:"";width:5px;height:5px;margin:-3px 1px 0 2px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+#acts>button.busy::before{width:10px;height:10px;background:none;-webkit-mask:none;mask:none}
+#acts>button.busy::after{display:none}
+a.row[target]{padding-top:6px;padding-bottom:6px;color:var(--ink)}a.row[target]::before{top:calc(50% - 4px)}a.row[target]::after{content:none}
+.lk{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;animation:rise .35s both;transition:transform .2s,box-shadow .2s}
+a.row[target]:hover .lk{transform:translateY(-2px);box-shadow:0 10px 26px #00000012}
+.kind{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--t);color:var(--c2);font-size:1rem}
+.Read{--t:#eaf1ff;--c2:#0b57d0}.Watch{--t:#fdeaee;--c2:#d12f4a}.Listen{--t:#f3e9ff;--c2:#7c22e0}
+.lk>span:nth-child(2){flex:1;min-width:0}.lk b{display:block;font-weight:500}.lk small,.lk em{display:block;white-space:normal;font-size:.82rem;color:var(--soft)}
+.go2{color:#a0a3aa}
+.shelf{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:24px}
 </style>
 </head>
 <body>
@@ -254,7 +277,7 @@ function timeline(a){
  const sorted=[...a].sort((x,y)=>y.date.localeCompare(x.date)), colors=["#e07400","#e8655a","#0f8a68"];
  const months=[...new Set(sorted.map(e=>e.date.slice(0,7)))];
  const month=m=>{
-  const posts=sorted.filter(e=>e.date.startsWith(m)).map(e=>`<a class="row" ${e.url?`href="${esc(e.url)}" target="_blank" rel="noopener"`:`href="#${e.id}"`}>${esc(e.title||e.url)}</a>`).join("");
+  const posts=sorted.filter(e=>e.date.startsWith(m)).map(e=>`<a class="row" ${e.url?`href="${esc(e.url)}" target="_blank" rel="noopener"`:`href="#${e.id}"`}>${e.url?card(e):esc(e.title)}</a>`).join("");
   const name=new Date(m+"-15T12:00").toLocaleDateString("en-GB",{month:"long"});
   return `<div class="br mo" style="--c:${colors[months.indexOf(m)%3]}">${curve}`+fold(m,"name",name,`<div class="br es">${curve}${posts}${curve}</div>`)+curve+"</div>";
  };
@@ -278,11 +301,18 @@ const article=e=>`<h1>${esc(e.title||"Untitled")}</h1><p><small>${nice(e.date)},
 const home=()=>`<h1>Febin Varghese</h1><p>This is my corner of the internet.</p>${essaysIn(live).length?timeline(essaysIn(live)):'<p>No posts yet.</p>'}`;
 const essaysIn=a=>a.filter(e=>!e.url), linksIn=a=>a.filter(e=>e.url);
 let kind="essays";
+let shelf="all";
+const host=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch{return""}};
+const kindOf=u=>/youtu\.?be|vimeo|netflix/.test(host(u))?"Watch":/spotify|podcast|soundcloud/.test(host(u))?"Listen":"Read";
+const card=e=>{const k=kindOf(e.url);return `<span class="lk"><span class="kind ${k}" title="${k}" aria-label="${k}">${k==="Watch"?"▶":k==="Listen"?"♫":"¶"}</span><span><b>${esc(e.title||e.url)}</b>${e.note?`<em>${esc(e.note)}</em>`:""}<small>${esc(host(e.url))}</small></span><span class="go2" aria-hidden="true">↗</span></span>`};
+function shelfBar(l){const pick=l[Math.floor(Math.random()*l.length)], kinds=["all",...new Set(l.map(e=>kindOf(e.url)))];
+ return `<div class="shelf"><div class="seg" role="group" aria-label="Filter">${kinds.map(k=>`<button type="button" class="b" data-shelf="${k}" aria-pressed="${k===shelf}">${k==="all"?"All":k}</button>`).join("")}</div><a class="b" href="${esc(pick.url)}" target="_blank" rel="noopener">✦ Surprise me</a></div>`}
+document.addEventListener("click",ev=>{const b=ev.target.closest("[data-shelf]");if(b){shelf=b.dataset.shelf;show()}});
 function consumed(){const l=linksIn(live), last=l.map(e=>e.updatedAt||e.date).sort().pop();
- return `<h1>Consumed</h1><p>Things I’ve read, watched, used or otherwise consumed.</p>`+(l.length?`<p><small><em>${l.length} item${l.length>1?"s":""}, last updated ${nice(last)}</em></small></p>${timeline(l)}`:`<p>${ready?"Nothing here yet.":"Loading…"}</p>`)}
+ return `<h1>Consumed</h1><p>Things I’ve read, watched, used or otherwise consumed.</p>`+(l.length?`<p><small><em>${l.length} item${l.length>1?"s":""}, last updated ${nice(last)}</em></small></p>${shelfBar(l)}${timeline(shelf==="all"||!l.some(e=>kindOf(e.url)===shelf)?l:l.filter(e=>kindOf(e.url)===shelf))}`:`<p>${ready?"Nothing here yet.":"Loading…"}</p>`)}
 function linkAdmin(tabs){
  const l=linksIn(live).sort((a,b)=>b.date.localeCompare(a.date));
- view.innerHTML=`<h1>Posts</h1>${tabs}<input class="field" id="lt" placeholder="Title (optional)" aria-label="Title"><input class="field" id="lu" type="url" placeholder="https://" aria-label="Link"><div class="bar"><input class="b" id="ld" type="date" value="${today()}" aria-label="Date"><button type="button" class="b go" id="ladd">Add item</button><button type="button" class="b" id="lno" hidden>Cancel</button></div>`+
+ view.innerHTML=`<h1>Posts</h1>${tabs}<input class="field" id="lt" placeholder="Title (optional)" aria-label="Title"><input class="field" id="lu" type="url" placeholder="https://" aria-label="Link"><input class="field" id="ln" maxlength="140" placeholder="Why it stuck with you (optional)" aria-label="Note"><div class="bar"><input class="b" id="ld" type="date" value="${today()}" aria-label="Date"><button type="button" class="b go" id="ladd">Add item</button><button type="button" class="b" id="lno" hidden>Cancel</button></div>`+
  (l.map(e=>`<div class="post"><div><a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.title||e.url)}</a><br><small>${nice(e.date)}</small></div><span class="acts"><button type="button" class="b ico" data-edit="${esc(e.id)}" aria-label="Edit" title="Edit"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg></button><button type="button" class="b ico del" data-del="${esc(e.id)}" aria-label="Delete" title="Delete"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></button></span></div>`).join("")||`<p>${ready?"No items yet.":"Loading…"}</p>`);
  const $=q=>view.querySelector(q);let cur=null;
  dateField($("#ld"));
@@ -290,11 +320,11 @@ function linkAdmin(tabs){
  view.onclick=async ev=>{const b=ev.target.closest("button");if(!b)return;const d=b.dataset;
   if(d.kind){kind=d.kind;return show()}
   if(b.id==="lno")return show();
-  if(d.edit){cur={...l.find(x=>x.id===d.edit)};$("#lt").value=cur.title;$("#lu").value=cur.url;$("#ld").value=cur.date;$("#ld").refresh();$("#ladd").textContent="Save changes";$("#ladd").dataset.dirty=1;$("#lno").hidden=false;$("#lt").focus();view.scrollTop=0}
+  if(d.edit){cur={...l.find(x=>x.id===d.edit)};$("#lt").value=cur.title;$("#lu").value=cur.url;$("#ln").value=cur.note||"";$("#ld").value=cur.date;$("#ld").refresh();$("#ladd").textContent="Save changes";$("#ladd").dataset.dirty=1;$("#lno").hidden=false;$("#lt").focus();view.scrollTop=0}
   if(d.del){const x=l.find(x=>x.id===d.del);if(await remove(b,x,"posts"))show()}
   if(b.id==="ladd"){const title=$("#lt").value.trim(), url=$("#lu").value.trim();
    if(!/^https?:\/\/\S+$/.test(url))return toast("Add a link starting with https://",true);
-   const item={...cur,title,url,date:$("#ld").value||today(),topic:"Consumed"};
+   const item={...cur,title,url,note:$("#ln").value.trim(),date:$("#ld").value||today(),topic:"Consumed"};
    if(await mutate(b,"Saving…",()=>put(item,cur?cur.id:"c"+Date.now().toString(36),"posts",cur?"posts":""),cur?"Item updated":"Item added"))show()}};
 }
 const pages={projects:["Projects",["Project one.","Project two."]],bookshelf:["Bookshelf",["A book you love."]]};
@@ -383,9 +413,9 @@ function editor(id){
  const key=id||(p.key||="p"+Date.now().toString(36));
  const tools=[["Text","formatBlock","p"],["Heading","formatBlock","h2"],["Subheading","formatBlock","h3"],["Bold","bold"],["Italic","italic"],["Quote","formatBlock","blockquote"],["List","insertUnorderedList"],["Numbered","insertOrderedList"],["Link","link"],["Image","image"]];
  const menu=(i,label)=>`<div class="menu" id="${i}"><button type="button" class="b" aria-haspopup="true">${label}</button><div class="pop"></div></div>`;
- view.innerHTML=`<p><a href="#studio">Back to posts</a></p><input class="title" placeholder="Title" aria-label="Title">
+ view.innerHTML=`<input class="title" placeholder="Title" aria-label="Title">
  
- <div class="bar">${menu("topics","")}${menu("tags","")}<input class="b" type="date" aria-label="Date"><button type="button" class="b" id="cov">Cover image</button>${menu("acts","Actions ▾")}</div><div id="covbox"></div>
+ <div class="bar">${menu("topics","")}${menu("tags","")}<input class="b" type="date" aria-label="Date"><button type="button" class="b" id="cov">Cover image</button>${menu("acts","Actions")}</div><div id="covbox"></div>
  <div class="bar tools">${tools.map((t,i)=>`<button type="button" class="b" data-i="${i}">${t[0]}</button>`).join("")}<span id="linkbox" hidden><input class="b" placeholder="https://" aria-label="Link"> <button type="button" class="b">Add link</button></span><input type="file" accept="image/*" hidden></div>
  <div class="prose" contenteditable="true" role="textbox" aria-label="Post text"></div>`;
  const $=q=>view.querySelector(q), title=$(".title"), date=$("[type=date]"), body=$("[contenteditable]"), file=$("[type=file]"), box=$("#linkbox"), act=$("#acts>button");
