@@ -9,5 +9,13 @@
    "createdAt": "2026-12-14T18:16:39.533Z"
   }
  },
- "settings": {}
+ "settings": {
+  "topics": {
+   "list": [
+    "Tech",
+    "Philosophy",
+    "Books"
+   ]
+  }
+ }
 }
