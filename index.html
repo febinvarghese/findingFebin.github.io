@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Your Name’s digital home</title>
+<title>Febin Varghese’s digital home</title>
 <meta name="claude:search" content="A starter personal website and blog with a short introduction, a few links, and a dated list of essays. Readers open essays from a foldable timeline; the owner writes, drafts and publishes posts in a built-in editor. Minimal text-first layout, a digital garden style home page.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500&display=swap" rel="stylesheet">
 <style>
@@ -103,7 +103,7 @@ footer{margin-top:96px;color:var(--soft);font-size:.95rem}
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.5.0/dist/purify.min.js"></script>
 <script>
 (()=>{
-const owner=location.hostname.split(".")[0], repo=owner+".github.io", base="https://api.github.com/repos/"+owner+"/"+repo;
+const owner=location.hostname.split(".")[0], first=(location.pathname||"").split("/")[1]||"", repo=first&&!first.endsWith(".html")?first:owner+".github.io", base="https://api.github.com/repos/"+owner+"/"+repo;
 let token=localStorage.getItem("gh"), data={posts:{},settings:{}}, queue=Promise.resolve();
 const drafts=JSON.parse(localStorage.getItem("drafts")||"{}"), subs=[];
 const api=async(path,opt={})=>{const r=await fetch(base+path,{cache:"no-store",...opt,headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json"}});
@@ -181,7 +181,7 @@ const today=()=>new Date().toLocaleDateString("en-CA"), now=()=>new Date().toISO
 const nice=d=>d?new Date(d.length>10?d:d+"T12:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}):"unknown";
 const pic=(u,c)=>u&&/^(\/_blob\/|https:\/\/)/.test(u)?`<img class="${c}" src="${esc(u)}" alt="">`:"";
 const article=e=>`<h1>${esc(e.title||"Untitled")}</h1>${e.excerpt?`<p class="lead">${esc(e.excerpt)}</p>`:""}<p><small>${e.author?esc(e.author)+", ":""}${nice(e.date)}, ${esc(e.topic)}</small></p>${pic(e.cover,"cover")}<div class="prose">${clean(e.html)}</div><p>${(e.tags||[]).map(t=>`<span class="chip">${esc(t)}</span>`).join(" ")}</p>`;
-const home=()=>`<h1>Your Name</h1><p>This is my corner of the internet.</p>${live.length?timeline(live):'<p>No posts yet.</p>'}`;
+const home=()=>`<h1>Febin Varghese</h1><p>This is my corner of the internet.</p>${live.length?timeline(live):'<p>No posts yet.</p>'}`;
 const pages={projects:["Projects",["Project one.","Project two."]],bookshelf:["Bookshelf",["A book you love."]]};
 const closeMenus=()=>document.querySelectorAll(".menu.open").forEach(m=>m.classList.remove("open"));
 document.addEventListener("click",ev=>{if(!ev.target.closest(".menu"))closeMenus()});
