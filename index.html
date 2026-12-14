@@ -91,14 +91,23 @@ dialog[open]{animation:rise .22s}dialog::backdrop{background:#22232666}
 .post{display:flex;gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}.post>div:last-child{flex:1;min-width:0}.post p{margin:4px 0}.post small{white-space:normal}.post .bar{margin:10px 0 0}
 .thumb{flex:none;width:72px;height:72px;object-fit:cover;border-radius:10px;background:#f2f2f3}
 .b[aria-pressed=true],.pop button[aria-pressed=true]{border-color:var(--link);color:var(--link)}
+.row,.post a{overflow-wrap:anywhere}
+a.row[target]{color:var(--link);text-decoration:none}
+.post a:not(.b){text-decoration:none}
+a.row[target]::after{content:" ↗";display:inline-block;margin-left:4px}
+.post>div:has(+.acts){flex:1;min-width:0}
+.acts{display:flex;gap:4px;flex:none;align-self:center}
+.b.ico{width:36px;padding:0;border-color:transparent;color:var(--soft)}
+.b.ico:hover{color:var(--link);background:#eef1ff}
+.b.ico.del:hover{color:#b3261e;background:#fdeceb}
+.b.ico.busy{width:auto;padding:0 10px}
 footer{margin-top:96px;color:var(--soft);font-size:.95rem}
 </style>
 </head>
 <body>
 <main>
-<nav><a href="#home">Home</a><!-- Hidden for now: <a href="#projects">Projects</a><a href="#bookshelf">Bookshelf</a> --><a href="#studio" id="studio" hidden>Posts</a><a href="#write" id="write" hidden>Write</a></nav>
+<nav><a href="#home">Home</a><a href="#consumed">Consumed</a><!-- Hidden for now: <a href="#projects">Projects</a><a href="#bookshelf">Bookshelf</a> --><a href="#studio" id="studio" hidden>Posts</a><a href="#write" id="write" hidden>Write</a></nav>
 <div id="view"></div>
-<footer>Write to me at you@example.com</footer>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.5.0/dist/purify.min.js"></script>
 <script>
@@ -160,7 +169,7 @@ function timeline(a){
  const sorted=[...a].sort((x,y)=>y.date.localeCompare(x.date)), colors=["#e07400","#e8655a","#0f8a68"];
  const months=[...new Set(sorted.map(e=>e.date.slice(0,7)))];
  const month=m=>{
-  const posts=sorted.filter(e=>e.date.startsWith(m)).map(e=>`<a class="row" href="#${e.id}">${esc(e.title)}</a>`).join("");
+  const posts=sorted.filter(e=>e.date.startsWith(m)).map(e=>`<a class="row" ${e.url?`href="${esc(e.url)}" target="_blank" rel="noopener"`:`href="#${e.id}"`}>${esc(e.title||e.url)}</a>`).join("");
   const name=new Date(m+"-15T12:00").toLocaleDateString("en-GB",{month:"long"});
   return `<div class="br mo" style="--c:${colors[months.indexOf(m)%3]}">${curve}`+fold(m,"name",name,`<div class="br es">${curve}${posts}${curve}</div>`)+curve+"</div>";
  };
@@ -180,8 +189,28 @@ let lists={topics:["Life","Tech","Philosophy","Books"],tags:[]},loaded={};
 const today=()=>new Date().toLocaleDateString("en-CA"), now=()=>new Date().toISOString();
 const nice=d=>d?new Date(d.length>10?d:d+"T12:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}):"unknown";
 const pic=(u,c)=>u&&/^(\/_blob\/|https:\/\/)/.test(u)?`<img class="${c}" src="${esc(u)}" alt="">`:"";
-const article=e=>`<h1>${esc(e.title||"Untitled")}</h1>${e.excerpt?`<p class="lead">${esc(e.excerpt)}</p>`:""}<p><small>${e.author?esc(e.author)+", ":""}${nice(e.date)}, ${esc(e.topic)}</small></p>${pic(e.cover,"cover")}<div class="prose">${clean(e.html)}</div><p>${(e.tags||[]).map(t=>`<span class="chip">${esc(t)}</span>`).join(" ")}</p>`;
-const home=()=>`<h1>Febin Varghese</h1><p>This is my corner of the internet.</p>${live.length?timeline(live):'<p>No posts yet.</p>'}`;
+const article=e=>`<h1>${esc(e.title||"Untitled")}</h1><p><small>${nice(e.date)}, ${esc(e.topic)}</small></p>${pic(e.cover,"cover")}<div class="prose">${clean(e.html)}</div><p>${(e.tags||[]).map(t=>`<span class="chip">${esc(t)}</span>`).join(" ")}</p>`;
+const home=()=>`<h1>Febin Varghese</h1><p>This is my corner of the internet.</p>${essaysIn(live).length?timeline(essaysIn(live)):'<p>No posts yet.</p>'}`;
+const essaysIn=a=>a.filter(e=>!e.url), linksIn=a=>a.filter(e=>e.url);
+let kind="essays";
+function consumed(){const l=linksIn(live), last=l.map(e=>e.updatedAt||e.date).sort().pop();
+ return `<h1>Consumed</h1><p>Things I’ve read, watched, used or otherwise consumed.</p>`+(l.length?`<p><small><em>${l.length} item${l.length>1?"s":""}, last updated ${nice(last)}</em></small></p>${timeline(l)}`:`<p>${ready?"Nothing here yet.":"Loading…"}</p>`)}
+function linkAdmin(tabs){
+ const l=linksIn(live).sort((a,b)=>b.date.localeCompare(a.date));
+ view.innerHTML=`<h1>Posts</h1>${tabs}<input class="field" id="lt" placeholder="Title (optional)" aria-label="Title"><input class="field" id="lu" type="url" placeholder="https://" aria-label="Link"><div class="bar"><input class="b" id="ld" type="date" value="${today()}" aria-label="Date"><button type="button" class="b go" id="ladd">Add item</button><button type="button" class="b" id="lno" hidden>Cancel</button></div>`+
+ (l.map(e=>`<div class="post"><div><a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.title||e.url)}</a><br><small>${nice(e.date)}</small></div><span class="acts"><button type="button" class="b ico" data-edit="${esc(e.id)}" aria-label="Edit" title="Edit"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg></button><button type="button" class="b ico del" data-del="${esc(e.id)}" aria-label="Delete" title="Delete"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></button></span></div>`).join("")||`<p>${ready?"No items yet.":"Loading…"}</p>`);
+ const $=q=>view.querySelector(q);let cur=null;
+ view.oninput=()=>$("#ladd").dataset.dirty=1;
+ view.onclick=async ev=>{const b=ev.target.closest("button");if(!b)return;const d=b.dataset;
+  if(d.kind){kind=d.kind;return show()}
+  if(b.id==="lno")return show();
+  if(d.edit){cur={...l.find(x=>x.id===d.edit)};$("#lt").value=cur.title;$("#lu").value=cur.url;$("#ld").value=cur.date;$("#ladd").textContent="Save changes";$("#ladd").dataset.dirty=1;$("#lno").hidden=false;$("#lt").focus();scrollTo(0,0)}
+  if(d.del){const x=l.find(x=>x.id===d.del);if(await remove(b,x,"posts"))show()}
+  if(b.id==="ladd"){const title=$("#lt").value.trim(), url=$("#lu").value.trim();
+   if(!/^https?:\/\/\S+$/.test(url))return toast("Add a link starting with https://",true);
+   const item={...cur,title,url,date:$("#ld").value||today(),topic:"Consumed"};
+   if(await mutate(b,"Saving…",()=>put(item,cur?cur.id:"c"+Date.now().toString(36),"posts",cur?"posts":""),cur?"Item updated":"Item added"))show()}};
+}
 const pages={projects:["Projects",["Project one.","Project two."]],bookshelf:["Bookshelf",["A book you love."]]};
 const closeMenus=()=>document.querySelectorAll(".menu.open").forEach(m=>m.classList.remove("open"));
 document.addEventListener("click",ev=>{if(!ev.target.closest(".menu"))closeMenus()});
@@ -193,12 +222,12 @@ const preview=p=>{const d=modal(article(p));button(d,"Close preview","",()=>d.cl
 const ask=(text,ok)=>new Promise(res=>{const d=modal(`<p>${esc(text)}</p>`);let yes=false;button(d,"Cancel","",()=>d.close());button(d,ok,"go",()=>{yes=true;d.close()});d.addEventListener("close",()=>res(yes))});
 async function mutate(btn,label,job,done){
  if(busy)return false; if(!db){toast("Saving isn’t available in this view.",true);return false}
- busy=true;const old=btn.textContent;btn.disabled=true;btn.classList.add("busy");btn.textContent=label;
+ busy=true;const old=btn.innerHTML;btn.disabled=true;btn.classList.add("busy");btn.textContent=label;
  try{await job();toast(done);return true}catch(e){toast("That didn’t work: "+e.message,true);return false}
- finally{busy=false;btn.disabled=false;btn.classList.remove("busy");btn.textContent=old}
+ finally{busy=false;btn.disabled=false;btn.classList.remove("busy");btn.innerHTML=old}
 }
 function invalid(p){const t=document.createElement("div");t.innerHTML=clean(p.html);
- const miss=[!p.title?.trim()&&"title",!p.excerpt?.trim()&&"excerpt",!p.topic&&"category",!t.textContent.trim()&&!t.querySelector("img")&&"content"].filter(Boolean);
+ const miss=[!p.title?.trim()&&"title",!p.topic&&"category",!t.textContent.trim()&&!t.querySelector("img")&&"content"].filter(Boolean);
  return miss.length?"Add a "+miss.join(", ")+" before publishing.":""}
 async function unchanged(key,from,stamp){const d=await db.doc(from+"/"+key).get();if(!d.exists||d.data().updatedAt!==stamp)throw new Error("This post changed somewhere else. Copy your edits and reopen it.")}
 async function put(p,key,to,from){
@@ -212,11 +241,14 @@ async function remove(btn,p,from){
  return mutate(btn,"Deleting…",()=>db.doc(from+"/"+p.id).delete(),"Post deleted");
 }
 function studio(){
- const all=[...drafts.map(p=>({...p,s:"Draft"})),...live.map(p=>({...p,s:"Published"}))].sort((a,b)=>String(b.updatedAt).localeCompare(String(a.updatedAt)));
+ const tabs=`<div class="bar"><div class="seg" role="group" aria-label="Content type">${["essays","consumed"].map(k=>`<button type="button" class="b" data-kind="${k}" aria-pressed="${k===kind}">${k==="essays"?"Essays":"Consumed"}</button>`).join("")}</div></div>`;
+ if(kind==="consumed")return linkAdmin(tabs);
+ const all=[...essaysIn(drafts).map(p=>({...p,s:"Draft"})),...essaysIn(live).map(p=>({...p,s:"Published"}))].sort((a,b)=>String(b.updatedAt).localeCompare(String(a.updatedAt)));
  const rows=all.filter(p=>filter==="all"||p.s===filter);
- view.innerHTML=`<h1>Posts</h1><div class="bar head"><div class="seg" role="group" aria-label="Filter posts">${["all","Published","Draft"].map(f=>`<button class="b" data-f="${f}" aria-pressed="${f===filter}">${f==="all"?"All":f==="Draft"?"Drafts":f}</button>`).join("")}</div><a class="b go" href="#write">Create Post</a></div>`+
- (rows.map(p=>`<div class="post">${pic(p.cover,"thumb")||'<div class="thumb"></div>'}<div><strong>${esc(p.title||"Untitled")}</strong> <span class="chip">${p.s}</span><p>${esc(p.excerpt||"No excerpt yet.")}</p><small>${esc([p.topic,...(p.tags||[])].join(", "))}<br>By ${esc(p.author||"unknown")}<br>Created ${nice(p.createdAt)}, updated ${nice(p.updatedAt)}</small><div class="bar"><a class="b" href="#edit-${esc(p.id)}">Edit</a>${[["view","Preview"],["flip",p.s==="Draft"?"Publish":"Unpublish"],["del","Delete"]].map(a=>`<button class="b" data-a="${a[0]}" data-id="${esc(p.id)}">${a[1]}</button>`).join("")}</div></div></div>`).join("")||`<p>${ready?(filter==="all"?"No posts yet. Create your first one.":"No "+filter.toLowerCase()+" posts."):"Loading posts…"}</p>`);
+ view.innerHTML=`<h1>Posts</h1>${tabs}<div class="bar head"><div class="seg" role="group" aria-label="Filter posts">${["all","Published","Draft"].map(f=>`<button class="b" data-f="${f}" aria-pressed="${f===filter}">${f==="all"?"All":f==="Draft"?"Drafts":f}</button>`).join("")}</div><a class="b go" href="#write">Create Post</a></div>`+
+ (rows.map(p=>`<div class="post">${pic(p.cover,"thumb")||'<div class="thumb"></div>'}<div><strong>${esc(p.title||"Untitled")}</strong> <span class="chip">${p.s}</span><br><small>${esc([p.topic,...(p.tags||[])].join(", "))}<br>Created ${nice(p.createdAt)}, updated ${nice(p.updatedAt)}</small><div class="bar"><a class="b" href="#edit-${esc(p.id)}">Edit</a>${[["view","Preview"],["flip",p.s==="Draft"?"Publish":"Unpublish"],["del","Delete"]].map(a=>`<button class="b" data-a="${a[0]}" data-id="${esc(p.id)}">${a[1]}</button>`).join("")}</div></div></div>`).join("")||`<p>${ready?(filter==="all"?"No posts yet. Create your first one.":"No "+filter.toLowerCase()+" posts."):"Loading posts…"}</p>`);
  view.onclick=async ev=>{const b=ev.target.closest("button");if(!b)return;const d=b.dataset;
+  if(d.kind){kind=d.kind;return studio()}
   if(d.f){filter=d.f;return studio()}
   const p=all.find(x=>x.id===d.id);if(!p)return;const {s,...post}=p, from=s==="Draft"?"drafts":"posts";
   if(d.a==="view")preview(post);
@@ -251,14 +283,14 @@ function editor(id){
  const tools=[["Text","formatBlock","p"],["Heading","formatBlock","h2"],["Subheading","formatBlock","h3"],["Bold","bold"],["Italic","italic"],["Quote","formatBlock","blockquote"],["List","insertUnorderedList"],["Numbered","insertOrderedList"],["Link","link"],["Image","image"]];
  const menu=(i,label)=>`<div class="menu" id="${i}"><button type="button" class="b" aria-haspopup="true">${label}</button><div class="pop"></div></div>`;
  view.innerHTML=`<p><a href="#studio">Back to posts</a></p><input class="title" placeholder="Title" aria-label="Title">
- <textarea class="field" rows="2" placeholder="Short description" aria-label="Excerpt"></textarea><input class="field" placeholder="Author" aria-label="Author">
+ 
  <div class="bar">${menu("topics","")}${menu("tags","")}<input class="b" type="date" aria-label="Date"><button type="button" class="b" id="cov">Cover image</button>${menu("acts","Actions ▾")}</div><div id="covbox"></div>
  <div class="bar tools">${tools.map((t,i)=>`<button type="button" class="b" data-i="${i}">${t[0]}</button>`).join("")}<span id="linkbox" hidden><input class="b" placeholder="https://" aria-label="Link"> <button type="button" class="b">Add link</button></span><input type="file" accept="image/*" hidden></div>
  <div class="prose" contenteditable="true" role="textbox" aria-label="Post text"></div>`;
- const $=q=>view.querySelector(q), title=$(".title"), ex=$("textarea"), author=$('[aria-label=Author]'), date=$("[type=date]"), body=$("[contenteditable]"), file=$("[type=file]"), box=$("#linkbox"), act=$("#acts>button");
+ const $=q=>view.querySelector(q), title=$(".title"), date=$("[type=date]"), body=$("[contenteditable]"), file=$("[type=file]"), box=$("#linkbox"), act=$("#acts>button");
  $("#acts .pop").innerHTML=[["pub",isLive?"Update":"Publish"],["save",isLive?"Unpublish to draft":"Save Draft"],["peek","Preview"],["del","Delete"]].map(a=>`<button type="button" id="${a[0]}">${a[1]}</button>`).join("");
- title.value=p.title;ex.value=p.excerpt;author.value=p.author;date.value=p.date;body.innerHTML=clean(p.html);
- const keep=()=>Object.assign(p,{title:title.value,excerpt:ex.value,author:author.value,date:date.value||today(),html:body.innerHTML});
+ title.value=p.title;date.value=p.date;body.innerHTML=clean(p.html);
+ const keep=()=>Object.assign(p,{title:title.value,date:date.value||today(),html:body.innerHTML});
  view.oninput=ev=>{if(!ev.target.closest(".pop"))keep()};
  view.querySelectorAll(".menu>[aria-haspopup]").forEach(b=>b.onclick=()=>{const m=b.parentElement,on=!m.classList.contains("open");closeMenus();m.classList.toggle("open",on);b.setAttribute("aria-expanded",on)});
  options($("#topics"),"topics",p,keep);options($("#tags"),"tags",p,keep);
@@ -286,9 +318,10 @@ function editor(id){
  $("#del").onclick=async()=>{closeMenus();if(id&&!await remove(act,{...p,id},from))return;delete work[id];location.hash="studio"};
 }
 function show(){
- const key=location.hash.slice(1), e=live.find(x=>x.id===key);
+ const key=location.hash.slice(1), e=essaysIn(live).find(x=>x.id===key);
  view.oninput=view.onclick=null;
- if(admin&&key==="studio")studio();
+ if(key==="consumed")view.innerHTML=consumed();
+ else if(admin&&key==="studio")studio();
  else if(admin&&key==="write")editor("");
  else if(admin&&key.startsWith("edit-")){const id=key.slice(5);
   if(work[id]||[...drafts,...live].some(x=>x.id===id))editor(id);else view.innerHTML='<p>Loading post…</p><p><a href="#studio">Back to posts</a></p>'}
@@ -303,7 +336,7 @@ addEventListener("hashchange",()=>{document.querySelectorAll("dialog").forEach(d
  admin=!!(await user?.canEdit());
  document.getElementById("studio").hidden=document.getElementById("write").hidden=!admin;
  show();
- const refresh=()=>{if(!view.querySelector(".title"))show()};
+ const refresh=()=>{if(!view.querySelector(".title,[data-dirty]"))show()};
  const read=s=>s.docs.map(d=>({...d.data(),id:d.id})).filter(e=>/^\d{4}-\d\d-\d\d$/.test(e.date));
  const fail=e=>toast("Couldn’t load posts: "+e.message,true);
  for(const n of ["topics","tags"])db?.doc("settings/"+n).onSnapshot(d=>{loaded[n]=!d.metadata?.fromCache||d.exists;if(d.exists)lists[n]=[...d.data().list]},fail);
