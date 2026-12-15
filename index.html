@@ -202,14 +202,9 @@ dialog>.bar{flex:none;margin:0;padding:12px 20px;border-top:1px solid var(--line
 #acts>button::after{content:"";width:5px;height:5px;margin:-3px 1px 0 2px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
 #acts>button.busy::before{width:10px;height:10px;background:none;-webkit-mask:none;mask:none}
 #acts>button.busy::after{display:none}
-a.row[target]{padding-top:6px;padding-bottom:6px;color:var(--ink)}a.row[target]::before{top:calc(50% - 4px)}a.row[target]::after{content:none}
-.lk{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;animation:rise .35s both;transition:transform .2s,box-shadow .2s}
-a.row[target]:hover .lk{transform:translateY(-2px);box-shadow:0 10px 26px #00000012}
-.kind{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--t);color:var(--c2);font-size:1rem}
-.Read{--t:#eaf1ff;--c2:#0b57d0}.Watch{--t:#fdeaee;--c2:#d12f4a}.Listen{--t:#f3e9ff;--c2:#7c22e0}
-.lk>span:nth-child(2){flex:1;min-width:0}.lk b{display:block;font-weight:500}.lk small,.lk em{display:block;white-space:normal;font-size:.82rem;color:var(--soft)}
-.go2{color:#a0a3aa}
 .shelf{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:24px}
+.mo::before{background:#8b5cf6}.mo>svg{stroke:#8b5cf6}.mo>.row::before{background:#8b5cf6;box-shadow:0 0 0 5px #f1ebfe}
+a.row[target]::after{content:none}a.row[target] em{display:block;font-size:.82rem;color:var(--soft)}
 </style>
 </head>
 <body>
@@ -277,7 +272,7 @@ function timeline(a){
  const sorted=[...a].sort((x,y)=>y.date.localeCompare(x.date)), colors=["#e07400","#e8655a","#0f8a68"];
  const months=[...new Set(sorted.map(e=>e.date.slice(0,7)))];
  const month=m=>{
-  const posts=sorted.filter(e=>e.date.startsWith(m)).map(e=>`<a class="row" ${e.url?`href="${esc(e.url)}" target="_blank" rel="noopener"`:`href="#${e.id}"`}>${e.url?card(e):esc(e.title)}</a>`).join("");
+  const posts=sorted.filter(e=>e.date.startsWith(m)).map(e=>`<a class="row" ${e.url?`href="${esc(e.url)}" target="_blank" rel="noopener"`:`href="#${e.id}"`}>${e.url?`${esc(e.title||e.url)} <span aria-hidden="true">↗</span>${e.note?`<em>${esc(e.note)}</em>`:""}`:esc(e.title)}</a>`).join("");
   const name=new Date(m+"-15T12:00").toLocaleDateString("en-GB",{month:"long"});
   return `<div class="br mo" style="--c:${colors[months.indexOf(m)%3]}">${curve}`+fold(m,"name",name,`<div class="br es">${curve}${posts}${curve}</div>`)+curve+"</div>";
  };
@@ -304,7 +299,6 @@ let kind="essays";
 let shelf="all";
 const host=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch{return""}};
 const kindOf=u=>/youtu\.?be|vimeo|netflix/.test(host(u))?"Watch":/spotify|podcast|soundcloud/.test(host(u))?"Listen":"Read";
-const card=e=>{const k=kindOf(e.url);return `<span class="lk"><span class="kind ${k}" title="${k}" aria-label="${k}">${k==="Watch"?"▶":k==="Listen"?"♫":"¶"}</span><span><b>${esc(e.title||e.url)}</b>${e.note?`<em>${esc(e.note)}</em>`:""}<small>${esc(host(e.url))}</small></span><span class="go2" aria-hidden="true">↗</span></span>`};
 function shelfBar(l){const pick=l[Math.floor(Math.random()*l.length)], kinds=["all",...new Set(l.map(e=>kindOf(e.url)))];
  return `<div class="shelf"><div class="seg" role="group" aria-label="Filter">${kinds.map(k=>`<button type="button" class="b" data-shelf="${k}" aria-pressed="${k===shelf}">${k==="all"?"All":k}</button>`).join("")}</div><a class="b" href="${esc(pick.url)}" target="_blank" rel="noopener">✦ Surprise me</a></div>`}
 document.addEventListener("click",ev=>{const b=ev.target.closest("[data-shelf]");if(b){shelf=b.dataset.shelf;show()}});
