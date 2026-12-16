@@ -50,6 +50,42 @@
    "topic": "Consumed",
    "updatedAt": "2026-12-16T17:41:53.757Z",
    "createdAt": "2026-12-16T17:41:53.757Z"
+  },
+  "bmxqgsedu": {
+   "title": "nepal diries",
+   "subtitle": "",
+   "date": "2026-12-16",
+   "cover": "#0e0e0e",
+   "pages": [
+    {
+     "u": "https://raw.githubusercontent.com/febinvarghese/findingFebin.github.io/main/images/1797445768486-Image--7-.jpg",
+     "t": "There was the dust on our shoes, the ridiculous amount of luggage, the cold mornings, \n\nthe endless roads that seemed to disappear into the mountains. \n\nThere were the boys. Their voices. The laughter that travelled further than we did.\n\nThe exhaustion of walking for hours, the headaches, the thin air, the occasional irritation that comes from being around the same people for far too long.",
+     "q": "",
+     "f": "",
+     "c": "#e24b3b",
+     "bg": "#fbfaf7",
+     "x": 23,
+     "y": 40.5,
+     "r": -2.8,
+     "s": 0.7
+    },
+    {
+     "u": "https://raw.githubusercontent.com/febinvarghese/findingFebin.github.io/main/images/1797445917436-Image--3-.jpg",
+     "t": "MORNING AT SANTIAGO",
+     "q": "",
+     "f": "",
+     "c": "#e24b3b",
+     "bg": "#fbfaf7",
+     "x": 11,
+     "y": 57.9,
+     "r": 1.1,
+     "s": 1.15
+    }
+   ],
+   "book": true,
+   "topic": "Scrapbook",
+   "updatedAt": "2026-12-16T18:32:29.385Z",
+   "createdAt": "2026-12-16T18:32:29.385Z"
   }
  },
  "settings": {
