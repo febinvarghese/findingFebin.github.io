@@ -205,6 +205,11 @@ dialog>.bar{flex:none;margin:0;padding:12px 20px;border-top:1px solid var(--line
 .shelf{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:24px}
 .mo::before{background:#8b5cf6}.mo>svg{stroke:#8b5cf6}.mo>.row::before{background:#8b5cf6;box-shadow:0 0 0 5px #f1ebfe}
 a.row[target]::after{content:none}a.row[target] em{display:block;font-size:.82rem;color:var(--soft)}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 4px;color:var(--soft);font-size:.88rem}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font-size:.8rem;font-weight:500}
+.pill.topic{background:#fdefdc;color:#b85c00}
+.pill.views{margin-left:auto;background:#e8f3ff;color:#0a6fd6;animation:rise .4s}
+.pill.views::before{content:"";width:14px;height:14px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M12%205C6.500%205%202.700%209.100%201.300%2011.400a1.200%201.200%200%200%200%200%201.200C2.700%2014.900%206.500%2019%2012%2019s9.300-4.100%2010.700-6.400a1.200%201.200%200%200%200%200-1.200C21.300%209.100%2017.500%205%2012%205zm0%203.500a3.500%203.500%200%201%201%200%207a3.500%203.500%200%200%201%200-7z%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M12%205C6.500%205%202.700%209.100%201.300%2011.400a1.200%201.200%200%200%200%200%201.200C2.700%2014.900%206.500%2019%2012%2019s9.300-4.100%2010.700-6.400a1.200%201.200%200%200%200%200-1.200C21.300%209.100%2017.500%205%2012%205zm0%203.500a3.500%203.500%200%201%201%200%207a3.500%203.500%200%200%201%200-7z%27/%3E%3C/svg%3E") center/contain no-repeat}
 </style>
 </head>
 <body>
@@ -303,7 +308,7 @@ let lists={topics:["Life","Tech","Philosophy","Books"],tags:[]},loaded={};
 const today=()=>new Date().toLocaleDateString("en-CA"), now=()=>new Date().toISOString();
 const nice=d=>d?new Date(d.length>10?d:d+"T12:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}):"unknown";
 const pic=(u,c)=>u&&/^(\/_blob\/|https:\/\/)/.test(u)?`<img class="${c}" src="${esc(u)}" alt="">`:"";
-const article=e=>`<h1>${esc(e.title||"Untitled")}</h1><p><small>${nice(e.date)}, ${esc(e.topic)}</small></p>${pic(e.cover,"cover")}<div class="prose">${clean(e.html)}</div><p>${(e.tags||[]).map(t=>`<span class="chip">${esc(t)}</span>`).join(" ")}</p>`;
+const article=e=>`<h1>${esc(e.title||"Untitled")}</h1><p class="meta"><span>${nice(e.date)}</span><span class="pill topic">${esc(e.topic)}</span></p>${pic(e.cover,"cover")}<div class="prose">${clean(e.html)}</div><p>${(e.tags||[]).map(t=>`<span class="chip">${esc(t)}</span>`).join(" ")}</p>`;
 const home=()=>`<h1>Febin Varghese</h1><p>This is my corner of the internet.</p>${essaysIn(live).length?timeline(essaysIn(live)):'<p>No posts yet.</p>'}`;
 const essaysIn=a=>a.filter(e=>!e.url), linksIn=a=>a.filter(e=>e.url);
 let kind="essays";
@@ -463,7 +468,7 @@ function show(){
  else if(admin&&key.startsWith("edit-")){const id=key.slice(5);
   if(work[id]||[...drafts,...live].some(x=>x.id===id))editor(id);else view.innerHTML='<p>Loading post…</p><p><a href="#studio">Back to posts</a></p>'}
  else if(e){view.innerHTML=article(e)+'<p class="back"><a href="#home"><span aria-hidden="true">←</span>All essays</a></p>';
-  views("/"+e.id).then(c=>{const m=view.querySelector("h1+p small");if(c&&m)m.append(", "+c+" views")})}
+  views("/"+e.id).then(c=>{const m=view.querySelector(".meta");if(c&&m)m.insertAdjacentHTML("beforeend",`<span class="pill views">${c} view${c==="1"?"":"s"}</span>`)})}
  else if(Object.hasOwn(pages,key))view.innerHTML=`<h1>${pages[key][0]}</h1>${paras(pages[key][1])}`;
  else view.innerHTML=home();
 }
