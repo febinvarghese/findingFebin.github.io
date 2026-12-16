@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Febin Varghese’s digital home</title>
 <meta name="claude:search" content="A starter personal website and blog with a short introduction, a few links, and a dated list of essays. Readers open essays from a foldable timeline; the owner writes, drafts and publishes posts in a built-in editor. Minimal text-first layout, a digital garden style home page.">
-<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500&family=Covered+By+Your+Grace&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fff;--ink:#222326;--soft:#5f6166;--link:#0433ff;--line:#e4e4e6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -215,6 +215,30 @@ a.row[target]::after{content:none}a.row[target] em{display:block;font-size:.82re
 .pill.views:hover .pupil{scale:1.3}
 @keyframes glance{0%,16%{transform:translateX(0)}22%,36%{transform:translateX(-2.4px)}42%,56%{transform:translateX(0)}62%,76%{transform:translateX(2.4px)}82%,100%{transform:translateX(0)}}
 @keyframes blink{0%,90%,100%{transform:scaleY(1)}93%{transform:scaleY(.08)}96%{transform:scaleY(1)}98%{transform:scaleY(.08)}}
+.car{position:relative;margin:16px 0}
+.rail{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-radius:14px}
+.rail::-webkit-scrollbar{display:none}
+.nav{position:absolute;top:calc(50% - 18px);width:36px;height:36px;border:0;border-radius:50%;background:#fffffff0;color:var(--ink);font-size:1.4rem;line-height:1;cursor:pointer;box-shadow:0 2px 12px #0003;opacity:0;transition:opacity .2s}
+.car:hover .nav{opacity:1}.prev{left:10px}.next{right:10px}
+@media (hover:none){.nav{display:none}}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:10px}
+.dots i{width:6px;height:6px;border-radius:99px;background:#d3d5da;transition:width .25s,background .25s}
+.dots i.on{width:18px;background:#e05206}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.thumbs:empty{display:none}
+.th{position:relative}.th img{width:72px;height:72px;object-fit:cover;border-radius:10px}
+.th .b{position:absolute;top:-6px;right:-6px;width:22px;height:22px;min-width:0;padding:0;border-radius:50%;background:#fff;box-shadow:0 1px 6px #0003;font-size:.9rem}
+#gal{gap:7px;border:0;border-radius:10px;font-weight:500;background:#f3e9ff;color:#7c22e0}
+#gal::before{content:"";width:16px;height:16px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M7%204h12a3%203%200%200%201%203%203v9a3%203%200%200%201-3%203H7a3%203%200%200%201-3-3V7a3%203%200%200%201%203-3zM10%207.500a1.800%201.800%200%201%200%200%203.600a1.800%201.800%200%200%200%200-3.600zM6%2016.500h14v-2.500l-3.500-3.500-4.500%204.500-1.800-1.800L6%2015zM2%208v9a4%204%200%200%200%204%204h9v-1.500H6A2.500%202.500%200%200%201%203.500%2017V8z%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M7%204h12a3%203%200%200%201%203%203v9a3%203%200%200%201-3%203H7a3%203%200%200%201-3-3V7a3%203%200%200%201%203-3zM10%207.500a1.800%201.800%200%201%200%200%203.600a1.800%201.800%200%200%200%200-3.600zM6%2016.500h14v-2.500l-3.500-3.500-4.500%204.500-1.800-1.800L6%2015zM2%208v9a4%204%200%200%200%204%204h9v-1.500H6A2.500%202.500%200%200%201%203.500%2017V8z%27/%3E%3C/svg%3E") center/contain no-repeat}
+.rail figure{flex:none;margin:0;position:relative;max-width:88%;border-radius:14px;overflow:hidden;scroll-snap-align:start;background:#f2f2f3}
+.rail figure img{display:block;height:300px;width:auto;max-width:100%;object-fit:cover}
+.rail.one figure{width:100%;max-width:100%}.rail.one figure img{width:100%;height:auto;max-height:440px}
+@media (max-width:680px){.rail figure img{height:240px}}
+figcaption{position:absolute;max-width:66%;color:#fff;font-family:"Covered By Your Grace","Segoe Script","Bradley Hand",cursive;text-transform:uppercase;letter-spacing:.08em;font-size:clamp(.78rem,2.7vw,1.05rem);line-height:1.55;text-shadow:0 1px 7px #000a;pointer-events:none}
+figcaption span{display:block}figcaption span:nth-child(even){padding-left:1.8em}
+.th{cursor:pointer}.th.on img{outline:2px solid #e05206;outline-offset:2px}
+.has{position:absolute;left:4px;bottom:4px;font:600 .65rem Inter,sans-serif;font-style:normal;background:#e05206;color:#fff;border-radius:6px;padding:1px 5px}
+.capedit{margin:8px 0 18px;padding:14px;border:1px solid var(--line);border-radius:14px}
+.capprev .ph{max-width:420px;margin:0 0 12px;position:relative;border-radius:12px;overflow:hidden}.capprev .ph img{display:block;width:100%;height:auto;max-height:260px;object-fit:cover}
 </style>
 </head>
 <body>
@@ -313,7 +337,30 @@ let lists={topics:["Life","Tech","Philosophy","Books"],tags:[]},loaded={};
 const today=()=>new Date().toLocaleDateString("en-CA"), now=()=>new Date().toISOString();
 const nice=d=>d?new Date(d.length>10?d:d+"T12:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}):"unknown";
 const pic=(u,c)=>u&&/^(\/_blob\/|https:\/\/)/.test(u)?`<img class="${c}" src="${esc(u)}" alt="">`:"";
-const article=e=>`<h1>${esc(e.title||"Untitled")}</h1><p class="meta"><span>${nice(e.date)}</span><span class="pill topic">${esc(e.topic)}</span></p>${pic(e.cover,"cover")}<div class="prose">${clean(e.html)}</div><p>${(e.tags||[]).map(t=>`<span class="chip">${esc(t)}</span>`).join(" ")}</p>`;
+const normPh=g=>typeof g==="string"?{u:g,t:""}:{...g};
+const photo=(it,i,n)=>{const lines=String(it.t||"").split("\n").filter(x=>x.trim()).slice(0,4).map(l=>`<span>${esc(l)}</span>`).join("");
+ return `<figure class="ph"><img src="${esc(it.u)}" alt="${esc(it.t||`Photo ${i+1} of ${n}`)}" loading="lazy">${lines?`<figcaption style="left:${+it.x||10}%;top:${+it.y||66}%;transform:rotate(${+it.r||0}deg)">${lines}</figcaption>`:""}</figure>`};
+const gallery=a=>{const l=(a||[]).map(normPh).filter(x=>/^(\/_blob\/|https:\/\/)/.test(x.u)).slice(0,5),n=l.length;if(!n)return"";
+ return `<div class="car"><div class="rail${n===1?" one":""}">${l.map((x,i)=>photo(x,i,n)).join("")}</div>${n>1?`<button type="button" class="nav prev" data-nav="-1" aria-label="Previous photo">‹</button><button type="button" class="nav next" data-nav="1" aria-label="Next photo">›</button><div class="dots">${l.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div>`:""}</div>`};
+document.addEventListener("scroll",ev=>{const r=ev.target;if(!r.classList?.contains("rail"))return;const k=[...r.children];
+ let i=r.scrollLeft+r.clientWidth>=r.scrollWidth-2?k.length-1:k.reduce((b,c,n)=>Math.abs(c.offsetLeft-k[0].offsetLeft-r.scrollLeft)<Math.abs(k[b].offsetLeft-k[0].offsetLeft-r.scrollLeft)?n:b,0);
+ r.parentElement.querySelectorAll(".dots i").forEach((d,n)=>d.classList.toggle("on",n===i))},{capture:true,passive:true});
+document.addEventListener("click",ev=>{const b=ev.target.closest("[data-nav]");if(!b)return;const r=b.parentElement.querySelector(".rail");
+ r.scrollBy({left:Number(b.dataset.nav)*(r.firstElementChild.clientWidth+8),behavior:"smooth"})});
+function carousels(html){
+ const d=document.createElement("div");d.innerHTML=html;
+ const imgs=n=>n.nodeName==="IMG"?[n]:n.nodeName==="P"&&!n.textContent.trim()&&n.querySelector("img")&&[...n.children].every(c=>c.nodeName==="IMG"||c.nodeName==="BR")?[...n.querySelectorAll("img")]:null;
+ const blank=n=>n.nodeType===3?!n.textContent.trim():n.nodeName==="BR"||(n.nodeName==="P"&&!n.textContent.trim()&&!n.querySelector("img"));
+ const kids=[...d.childNodes];let i=0;
+ while(i<kids.length){if(!imgs(kids[i])){i++;continue}
+  const run=[];let j=i,last=i;
+  while(j<kids.length&&(imgs(kids[j])||blank(kids[j]))){const l=imgs(kids[j]);if(l){run.push(...l);last=j}j++}
+  if(run.length>1){const urls=run.map(x=>x.getAttribute("src")),at=kids[i];
+   const ws=[];for(let c=0;c<urls.length;c+=5){const w=document.createElement("div");w.innerHTML=gallery(urls.slice(c,c+5));ws.push(w.firstElementChild)}
+   if(ws.every(Boolean)&&urls.length===run.length){ws.forEach(w=>at.before(w));for(let k=i;k<=last;k++)kids[k].remove()}}
+  i=last+1}
+ return d.innerHTML}
+const article=e=>`<h1>${esc(e.title||"Untitled")}</h1><p class="meta"><span>${nice(e.date)}</span><span class="pill topic">${esc(e.topic)}</span></p>${pic(e.cover,"cover")}${gallery(e.gallery)}<div class="prose">${carousels(clean(e.html))}</div><p>${(e.tags||[]).map(t=>`<span class="chip">${esc(t)}</span>`).join(" ")}</p>`;
 const home=()=>`<h1>Febin Varghese</h1><p>This is my corner of the internet.</p>${essaysIn(live).length?timeline(essaysIn(live)):'<p>No posts yet.</p>'}`;
 const essaysIn=a=>a.filter(e=>!e.url), linksIn=a=>a.filter(e=>e.url);
 let kind="essays";
@@ -425,16 +472,16 @@ function dateField(input){
 function editor(id){
  const isLive=live.some(e=>e.id===id), from=id?(isLive?"posts":"drafts"):"";
  const p=work[id]||={title:"",excerpt:"",author:"",cover:"",topic:lists.topics[0],date:today(),html:"",...[...drafts,...live].find(e=>e.id===id)};
- p.tags=[...(p.tags||[])];
+ p.tags=[...(p.tags||[])];p.gallery=[...(p.gallery||[])].map(normPh);
  const key=id||(p.key||="p"+Date.now().toString(36));
  const tools=[["Text","formatBlock","p"],["Heading","formatBlock","h2"],["Subheading","formatBlock","h3"],["Bold","bold"],["Italic","italic"],["Quote","formatBlock","blockquote"],["List","insertUnorderedList"],["Numbered","insertOrderedList"],["Link","link"],["Image","image"]];
  const menu=(i,label)=>`<div class="menu" id="${i}"><button type="button" class="b" aria-haspopup="true">${label}</button><div class="pop"></div></div>`;
  view.innerHTML=`<input class="title" placeholder="Title" aria-label="Title">
  
- <div class="bar">${menu("topics","")}${menu("tags","")}<input class="b" type="date" aria-label="Date"><button type="button" class="b" id="cov">Cover image</button>${menu("acts","Actions")}</div><div id="covbox"></div>
- <div class="bar tools">${tools.map((t,i)=>`<button type="button" class="b" data-i="${i}">${t[0]}</button>`).join("")}<span id="linkbox" hidden><input class="b" placeholder="https://" aria-label="Link"> <button type="button" class="b">Add link</button></span><input type="file" accept="image/*" hidden></div>
+ <div class="bar">${menu("topics","")}${menu("tags","")}<input class="b" type="date" aria-label="Date"><button type="button" class="b" id="cov">Cover image</button><button type="button" class="b" id="gal">Photos</button>${menu("acts","Actions")}</div><div id="covbox"></div><div class="thumbs" id="galbox"></div><div id="capbox"></div><input type="file" accept="image/*" multiple hidden id="gfile">
+ <div class="bar tools">${tools.map((t,i)=>`<button type="button" class="b" data-i="${i}">${t[0]}</button>`).join("")}<span id="linkbox" hidden><input class="b" placeholder="https://" aria-label="Link"> <button type="button" class="b">Add link</button></span><input type="file" accept="image/*" hidden id="sfile"></div>
  <div class="prose" contenteditable="true" role="textbox" aria-label="Post text"></div>`;
- const $=q=>view.querySelector(q), title=$(".title"), date=$("[type=date]"), body=$("[contenteditable]"), file=$("[type=file]"), box=$("#linkbox"), act=$("#acts>button");
+ const $=q=>view.querySelector(q), title=$(".title"), date=$("[type=date]"), body=$("[contenteditable]"), file=$("#sfile"), box=$("#linkbox"), act=$("#acts>button");
  $("#acts .pop").innerHTML=[["pub",isLive?"Update":"Publish"],["save",isLive?"Unpublish to draft":"Save Draft"],["peek","Preview"],["del","Delete"]].map(a=>`<button type="button" id="${a[0]}">${a[1]}</button>`).join("");
  title.value=p.title;date.value=p.date;dateField(date);body.innerHTML=clean(p.html);
  const keep=()=>Object.assign(p,{title:title.value,date:date.value||today(),html:body.innerHTML});
@@ -452,6 +499,24 @@ function editor(id){
  $("#covbox").onclick=ev=>{if(!ev.target.closest("button"))return;p.cover="";drawCover();toast("Cover removed. Save to keep the change.")};
  drawCover();
  $("#cov").onclick=()=>pickFile(true);
+ const gfile=$("#gfile"), rnd=(a,b)=>Math.round((a+Math.random()*(b-a))*10)/10, place=it=>{it.x=rnd(6,36);it.y=rnd(55,80);it.r=rnd(-3,3)};
+ let sel=null;
+ const drawCap=()=>{const it=p.gallery[sel];$("#capbox").innerHTML=it?`<div class="capedit"><div class="capprev">${photo(it,0,1)}</div><textarea class="field" maxlength="140" rows="3" placeholder="Words on this photo (optional). Use new lines for a staggered look."></textarea><div class="bar"><button type="button" class="b" data-shuf>Shuffle position</button><button type="button" class="b" data-clr>Clear text</button></div></div>`:"";
+  const ta=$("#capbox textarea");if(ta)ta.value=it.t||""};
+ const drawGal=()=>{$("#gal").textContent=`Photos ${p.gallery.length}/5`;if(sel!==null&&sel>=p.gallery.length)sel=p.gallery.length?p.gallery.length-1:null;
+  $("#galbox").innerHTML=p.gallery.map((g,i)=>`<div class="th${i===sel?" on":""}" data-sel="${i}">${pic(g.u,"")}${g.t?'<i class="has">Aa</i>':""}<button type="button" class="b" data-gr="${i}" aria-label="Remove photo">×</button></div>`).join("");drawCap()};
+ $("#gal").onclick=()=>assets?gfile.click():toast("Image upload isn’t available in this view.",true);
+ $("#galbox").onclick=ev=>{const b=ev.target.closest("[data-gr]");if(b){p.gallery.splice(+b.dataset.gr,1);sel=null;return drawGal()}
+  const t=ev.target.closest("[data-sel]");if(t){sel=+t.dataset.sel;drawGal()}};
+ $("#capbox").oninput=ev=>{const it=p.gallery[sel];if(!it)return;it.t=ev.target.value;if(it.t.trim()&&it.x==null)place(it);$("#capbox .capprev").innerHTML=photo(it,0,1)};
+ $("#capbox").onclick=ev=>{const it=p.gallery[sel];if(!it)return;
+  if(ev.target.closest("[data-shuf]")){place(it);const ta=$("#capbox textarea").value;drawCap();$("#capbox textarea").value=ta}
+  if(ev.target.closest("[data-clr]")){it.t="";drawGal()}};
+ gfile.onchange=async()=>{const fs=[...gfile.files],room=5-p.gallery.length;gfile.value="";if(!fs.length)return;
+  if(!room)return toast("A post can have up to five photos.",true);
+  toast(fs.length>room?`Only ${room} more fit, adding the first ${room}…`:"Uploading photos…");
+  try{for(const f of fs.slice(0,room)){const {url}=await assets.upload(f);p.gallery.push({u:url,t:""})}toast("Photos added")}catch(e){toast("Upload failed: "+e.message,true)}drawGal()};
+ drawGal();
  box.lastElementChild.onclick=()=>{const u=box.firstElementChild.value.trim();if(!/^https?:\/\//.test(u))return toast("Start the link with https://",true);
   range&&!range.collapsed?run("createLink",u):run("insertHTML",`<a href="${esc(u)}">${esc(u)}</a>`);box.hidden=true};
  file.onchange=async()=>{const f=file.files[0];if(!f)return;toast("Uploading image…");
