@@ -239,6 +239,13 @@ figcaption span{display:block}figcaption span:nth-child(even){padding-left:1.8em
 .has{position:absolute;left:4px;bottom:4px;font:600 .65rem Inter,sans-serif;font-style:normal;background:#e05206;color:#fff;border-radius:6px;padding:1px 5px}
 .capedit{margin:8px 0 18px;padding:14px;border:1px solid var(--line);border-radius:14px}
 .capprev .ph{max-width:420px;margin:0 0 12px;position:relative;border-radius:12px;overflow:hidden}.capprev .ph img{display:block;width:100%;height:auto;max-height:260px;object-fit:cover}
+.capacts{justify-content:flex-end;margin:0}
+.capacts .b.ico{width:38px;height:38px}
+.capacts [data-shuf]:hover{background:#f3e9ff;color:#7c22e0}
+.capacts [data-clr]:hover{background:#fdeaee;color:#d12f4a}
+.capacts [data-save]{background:#e5f7f3;color:#0b8a75}.capacts [data-save]:hover{background:#d3f0e8}
+.pill.views.bump{animation:bump .6s ease}
+@keyframes bump{0%{transform:scale(1)}35%{transform:scale(1.18);background:#cfe6ff}100%{transform:scale(1)}}
 </style>
 </head>
 <body>
@@ -323,7 +330,7 @@ document.addEventListener("click",ev=>{
 });
 // After signing up at goatcounter.com, put your site code between the quotes, e.g. "febin"
 const GOATCOUNTER="febinvarghese";
-const views=p=>GOATCOUNTER?fetch(`https://${GOATCOUNTER}.goatcounter.com/counter/${encodeURIComponent(p)}.json`).then(r=>r.ok?r.json():{}).then(j=>j.count||"").catch(()=>""):Promise.resolve("");
+const views=p=>GOATCOUNTER?fetch(`https://${GOATCOUNTER}.goatcounter.com/counter/${encodeURIComponent(p)}.json?start=2020-01-01&end=${new Date(Date.now()+864e5).toLocaleDateString("en-CA")}&_=${Math.floor(Date.now()/60000)}`,{cache:"no-store"}).then(r=>r.ok?r.json():{}).then(j=>j.count||"").catch(()=>""):Promise.resolve("");
 function track(){const k=location.hash.slice(1);
  if(!GOATCOUNTER||localStorage.getItem("gh")||/^(studio|write|admin|logout|edit-)/.test(k))return;
  window.goatcounter?.count?.({path:"/"+(k||"home"),title:document.title})}
@@ -501,17 +508,18 @@ function editor(id){
  $("#cov").onclick=()=>pickFile(true);
  const gfile=$("#gfile"), rnd=(a,b)=>Math.round((a+Math.random()*(b-a))*10)/10, place=it=>{it.x=rnd(6,36);it.y=rnd(55,80);it.r=rnd(-3,3)};
  let sel=null;
- const drawCap=()=>{const it=p.gallery[sel];$("#capbox").innerHTML=it?`<div class="capedit"><div class="capprev">${photo(it,0,1)}</div><textarea class="field" maxlength="140" rows="3" placeholder="Words on this photo (optional). Use new lines for a staggered look."></textarea><div class="bar"><button type="button" class="b" data-shuf>Shuffle position</button><button type="button" class="b" data-clr>Clear text</button></div></div>`:"";
+ const drawCap=()=>{const it=p.gallery[sel];$("#capbox").innerHTML=it?`<div class="capedit"><div class="capprev">${photo(it,0,1)}</div><textarea class="field" maxlength="140" rows="3" placeholder="Words on this photo (optional). Use new lines for a staggered look."></textarea><div class="bar capacts"><button type="button" class="b ico" data-shuf aria-label="Shuffle position" title="Shuffle position"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button><button type="button" class="b ico" data-clr aria-label="Clear text" title="Clear text"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></button><button type="button" class="b ico" data-save aria-label="Save caption" title="Save caption"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l5 5L20 7"/></svg></button></div></div>`:"";
   const ta=$("#capbox textarea");if(ta)ta.value=it.t||""};
  const drawGal=()=>{$("#gal").textContent=`Photos ${p.gallery.length}/5`;if(sel!==null&&sel>=p.gallery.length)sel=p.gallery.length?p.gallery.length-1:null;
   $("#galbox").innerHTML=p.gallery.map((g,i)=>`<div class="th${i===sel?" on":""}" data-sel="${i}">${pic(g.u,"")}${g.t?'<i class="has">Aa</i>':""}<button type="button" class="b" data-gr="${i}" aria-label="Remove photo">×</button></div>`).join("");drawCap()};
  $("#gal").onclick=()=>assets?gfile.click():toast("Image upload isn’t available in this view.",true);
  $("#galbox").onclick=ev=>{const b=ev.target.closest("[data-gr]");if(b){p.gallery.splice(+b.dataset.gr,1);sel=null;return drawGal()}
   const t=ev.target.closest("[data-sel]");if(t){sel=+t.dataset.sel;drawGal()}};
- $("#capbox").oninput=ev=>{const it=p.gallery[sel];if(!it)return;it.t=ev.target.value;if(it.t.trim()&&it.x==null)place(it);$("#capbox .capprev").innerHTML=photo(it,0,1)};
+ $("#capbox").oninput=ev=>{const it=p.gallery[sel];if(!it)return;it.t=ev.target.value;if(it.t.trim()&&it.x==null)place(it);$("#capbox .capprev").innerHTML=photo(it,0,1);const th=$(`#galbox [data-sel="${sel}"]`);if(th){th.querySelector(".has")?.remove();if(it.t.trim())th.insertAdjacentHTML("afterbegin",'<i class="has">Aa</i>')}};
  $("#capbox").onclick=ev=>{const it=p.gallery[sel];if(!it)return;
   if(ev.target.closest("[data-shuf]")){place(it);const ta=$("#capbox textarea").value;drawCap();$("#capbox textarea").value=ta}
-  if(ev.target.closest("[data-clr]")){it.t="";drawGal()}};
+  if(ev.target.closest("[data-clr]")){it.t="";drawGal()}
+  if(ev.target.closest("[data-save]")){sel=null;drawGal();toast(it.t.trim()?"Caption saved. Publish or save the post to keep it.":"No caption on this photo.")}};
  gfile.onchange=async()=>{const fs=[...gfile.files],room=5-p.gallery.length;gfile.value="";if(!fs.length)return;
   if(!room)return toast("A post can have up to five photos.",true);
   toast(fs.length>room?`Only ${room} more fit, adding the first ${room}…`:"Uploading photos…");
@@ -538,7 +546,11 @@ function show(){
  else if(admin&&key.startsWith("edit-")){const id=key.slice(5);
   if(work[id]||[...drafts,...live].some(x=>x.id===id))editor(id);else view.innerHTML='<p>Loading post…</p><p><a href="#studio">Back to posts</a></p>'}
  else if(e){view.innerHTML=article(e)+'<p class="back"><a href="#home"><span aria-hidden="true">←</span>All essays</a></p>';
-  views("/"+e.id).then(c=>{const m=view.querySelector(".meta");if(c&&m&&!m.querySelector(".views")){m.insertAdjacentHTML("beforeend",`<span class="pill views" title="${c} view${c==="1"?"":"s"}" aria-label="${c} view${c==="1"?"":"s"}"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><g class="lid"><path d="M2 12C4.500 7.500 8 5.500 12 5.500s7.500 2 10 6.500c-2.500 4.500-6 6.500-10 6.500S4.500 16.500 2 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle class="pupil" cx="12" cy="12" r="3.200" fill="currentColor"/></g></svg>${c}</span>`)}})}
+  views("/"+e.id).then(c=>{const m=view.querySelector(".meta");if(c&&m&&!m.querySelector(".views")){m.insertAdjacentHTML("beforeend",`<span class="pill views" title="${c} view${c==="1"?"":"s"}" aria-label="${c} view${c==="1"?"":"s"}"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><g class="lid"><path d="M2 12C4.500 7.500 8 5.500 12 5.500s7.500 2 10 6.500c-2.500 4.500-6 6.500-10 6.500S4.500 16.500 2 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle class="pupil" cx="12" cy="12" r="3.200" fill="currentColor"/></g></svg><span class="n">${c}</span></span>`);
+   const pill=m.querySelector(".views"),path="/"+e.id,n=pill.querySelector(".n");
+    const tick=()=>{if(!pill.isConnected||document.hidden)return;views(path).then(v=>{if(v&&pill.isConnected&&n.textContent!==v){n.textContent=v;pill.title=pill.ariaLabel=v+" view"+(v==="1"?"":"s");pill.classList.remove("bump");void pill.offsetWidth;pill.classList.add("bump")}})};
+    const t=setInterval(()=>{if(!pill.isConnected)return clearInterval(t);tick()},20000);
+    setTimeout(tick,12000);document.addEventListener("visibilitychange",tick)}})}
  else if(Object.hasOwn(pages,key))view.innerHTML=`<h1>${pages[key][0]}</h1>${paras(pages[key][1])}`;
  else view.innerHTML=home();
 }
