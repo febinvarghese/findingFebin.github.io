@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Febin Varghese’s digital home</title>
 <meta name="claude:search" content="A starter personal website and blog with a short introduction, a few links, and a dated list of essays. Readers open essays from a foldable timeline; the owner writes, drafts and publishes posts in a built-in editor. Minimal text-first layout, a digital garden style home page.">
-<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500&family=Covered+By+Your+Grace&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500&family=Covered+By+Your+Grace&family=Reenie+Beanie&family=Architects+Daughter&family=Permanent+Marker&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fff;--ink:#222326;--soft:#5f6166;--link:#0433ff;--line:#e4e4e6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -246,11 +246,83 @@ figcaption span{display:block}figcaption span:nth-child(even){padding-left:1.8em
 .capacts [data-save]{background:#e5f7f3;color:#0b8a75}.capacts [data-save]:hover{background:#d3f0e8}
 .pill.views.bump{animation:bump .6s ease}
 @keyframes bump{0%{transform:scale(1)}35%{transform:scale(1.18);background:#cfe6ff}100%{transform:scale(1)}}
+.book{position:relative;max-width:400px;margin:24px auto;touch-action:pan-y;-webkit-user-select:none;user-select:none;outline:none;-webkit-tap-highlight-color:transparent}
+.book:focus-visible .stage{outline:2px solid var(--link);outline-offset:6px;border-radius:16px}
+.stage{position:relative;aspect-ratio:4/5;perspective:1500px;perspective-origin:50% 40%}
+.pg{position:absolute;inset:0;display:flex;flex-direction:column;box-sizing:border-box;padding:6% 6% 5%;background:var(--bg);border-radius:6px 18px 18px 6px;box-shadow:0 16px 36px #0000002b,inset 7px 0 12px -7px #0000003d;transform-origin:left center;transform:rotateY(var(--r,0deg)) scale(var(--s,1));transition:transform .8s cubic-bezier(.22,.75,.2,1),opacity .45s ease .12s,filter .5s;backface-visibility:hidden;will-change:transform;overflow:hidden}
+.pg.gone{--r:-105deg;opacity:0;pointer-events:none}
+.pg.wait{--s:.96;filter:brightness(.94)}
+.dragging .pg{transition:none}
+.frame{flex:1;min-height:0;box-sizing:border-box;background:#fff;padding:3.5%;border-radius:4px;box-shadow:0 7px 18px #0003;transform:rotate(var(--tilt,0deg))}
+.frame img{display:block;width:100%;height:100%;object-fit:cover;border-radius:2px;pointer-events:none}
+.note{flex:none;min-height:19%;margin:4% 0 0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:var(--pen);font-family:"Covered By Your Grace","Segoe Script","Bradley Hand",cursive;text-transform:uppercase;letter-spacing:.06em;font-size:clamp(1rem,4.9vw,1.35rem);line-height:1.4}
+.pn{position:absolute;right:16px;bottom:9px;font:.75rem "Covered By Your Grace",cursive;color:var(--pen);opacity:.6}
+.book .nav{top:40%}.book:hover .nav{opacity:1}.book .prev{left:8px}.book .next{right:8px}
+.hint{margin:6px 0 0;text-align:center;font:.9rem "Covered By Your Grace",cursive;color:var(--soft);transition:opacity .4s}
+.book:not([data-i="0"]) .hint{opacity:0}
+@media (prefers-reduced-motion:reduce){.pg{transition:opacity .3s!important;transform:none!important}.pg.gone{opacity:0}}
+.seg[hidden]{display:none}.seg#laybox{margin:10px 0 2px}
+.sw{display:flex;align-items:center;gap:8px;margin:2px 0 10px;font-size:.8rem;color:var(--soft)}.sw span{width:34px}
+.sw .dot{width:26px;height:26px;padding:0;border:2px solid #fff;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px #0002;cursor:pointer;transition:transform .15s}
+.sw .dot:hover{transform:scale(1.12)}.sw .dot.on{box-shadow:0 0 0 2px var(--c)}
+.zine{max-width:420px}
+.zp{padding:3.2% 3.2% 10%;border-radius:3px 10px 10px 3px}
+.zi{flex:1;min-height:0;overflow:hidden;background:#222}
+.zi img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ink{position:absolute;max-width:80%;color:var(--pen);text-shadow:0 1px 6px var(--shc);pointer-events:none}
+.zp .ink,.zp .ink *{color:var(--pen)!important}
+.zp .ink span{display:block}
+.ink .pr{display:block;margin-bottom:3px;font:.54rem/1.35 "Times New Roman",Times,serif;font-size:calc(.54rem*var(--fs,1))}
+.ink .pen{margin:0;font:clamp(1.25rem,6.2vw,1.75rem)/1.12 "Reenie Beanie","Covered By Your Grace",cursive;font-size:calc(clamp(1.25rem,6.2vw,1.75rem)*var(--fs,1))}
+.ink .pen span:nth-child(even){padding-left:1.2em}
+.ft{position:absolute;left:0;right:0;bottom:3.4%;text-align:center;font:.55rem/1 Inter,sans-serif;letter-spacing:.02em;color:var(--ftc,#555)}
+.pg.cv{padding:10% 9%;justify-content:flex-end;color:#fff;background:var(--cb);background-image:repeating-linear-gradient(45deg,#ffffff0a 0 1px,transparent 1px 4px);border-radius:3px 14px 14px 3px;box-shadow:0 16px 36px #0000004d,inset 9px 0 12px -8px #000a,inset -3px 0 0 #ffffff14}
+.cvt{margin:0 0 6px;font:clamp(2.6rem,14vw,4rem)/.92 "Reenie Beanie","Covered By Your Grace",cursive;transform:rotate(-3deg);overflow-wrap:anywhere}
+.cvs{display:block;font:.72rem "Times New Roman",Times,serif;opacity:.85}
+.cvd{display:block;margin-top:14px;font:.58rem Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
+.shelf2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px;margin:28px 0}
+.bk{position:relative;display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:4/5;padding:12% 10%;box-sizing:border-box;color:#fff;text-decoration:none;background:var(--cb);background-image:repeating-linear-gradient(45deg,#ffffff0a 0 1px,transparent 1px 4px);border-radius:3px 12px 12px 3px;transform:rotate(var(--tl));box-shadow:5px 0 0 0 #f4f0e6,6px 1px 0 0 #cfc8b6,12px 9px 18px #0000003a;transition:transform .35s cubic-bezier(.22,.75,.2,1)}
+.bk:hover,.bk:focus-visible{transform:rotate(0) translateY(-5px)}
+.bk .bt{font:clamp(1.7rem,9vw,2.4rem)/.95 "Reenie Beanie","Covered By Your Grace",cursive;transform:rotate(-3deg);overflow-wrap:anywhere}
+.bk small{margin-top:8px;font:.55rem Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fff9}
+.th .mv{position:absolute;left:2px;right:2px;bottom:2px;display:flex;justify-content:space-between}
+.th .mv button{width:20px;height:20px;padding:0;border:0;border-radius:50%;background:#fffd;font-size:.8rem;line-height:1;cursor:pointer}
+.zprev{margin:12px 0}.zst{position:relative;width:min(100%,280px);aspect-ratio:4/5}.zst .pg{transition:none}
+.spread{position:relative;left:50%;translate:-50% 0;width:min(1000px,calc(100vw - 150px));margin:28px 0 8px;perspective:2400px;outline:none}
+.sb{position:relative;aspect-ratio:3/2}
+.sp{position:absolute;inset:0;display:none;grid-template-columns:1fr 1fr;background:var(--bg);border-radius:4px;box-shadow:0 22px 48px #0000002e,0 0 0 1px #0000000f}
+.sp.on{display:grid}
+.sp.cov{background:none;box-shadow:none;place-items:center}
+.sp:not(.cov)::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:64px;translate:-50% 0;background:linear-gradient(90deg,transparent,#0000001a 45%,#00000026 50%,#0000001a 55%,transparent);pointer-events:none}
+.sl,.sr{position:relative;container-type:size;overflow:hidden;cursor:pointer}
+.ph{position:absolute;inset:0;margin:0;background:#222}
+.ph img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ph::before{content:none}
+.sr{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;padding:8% 9% 12%;text-align:left;color:var(--ink)}
+.hw p{margin:0 0 .75em;font:400 1em/1.22 "Permanent Marker","Architects Daughter","Reenie Beanie",cursive;font-size:calc(5.2cqw*var(--fs,1));text-transform:uppercase;color:var(--ink)}
+.hw p:nth-child(even){margin-left:16%}
+.sr .pr{display:block;margin-top:auto;padding-top:1em;font:.64rem/1.4 "Times New Roman",Times,serif;opacity:.8;color:var(--ink)}
+.sr .ft{bottom:5%;left:9%;right:auto;text-align:left}
+.zcv{width:48%;aspect-ratio:3/4;box-sizing:border-box;padding:8%;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;cursor:pointer;background:var(--cb);background-image:repeating-linear-gradient(45deg,#ffffff0a 0 1px,transparent 1px 4px);border-radius:3px 14px 14px 3px;box-shadow:6px 0 0 #f4f0e6,7px 1px 0 #cfc8b6,16px 14px 30px #0000004d,inset 9px 0 12px -8px #000a}
+.sp.fwd .sl{transform-origin:right center;animation:sfl .8s cubic-bezier(.22,.7,.2,1)}
+.sp.bck .sr{transform-origin:left center;animation:sfr .8s cubic-bezier(.22,.7,.2,1)}
+.sp.fwd .sr,.sp.bck .sl,.sp.cov.on .zcv{animation:sfd .55s ease}
+@keyframes sfl{from{transform:rotateY(100deg);opacity:0}30%{opacity:1}to{transform:none}}
+@keyframes sfr{from{transform:rotateY(-100deg);opacity:0}30%{opacity:1}to{transform:none}}
+@keyframes sfd{from{opacity:0}to{opacity:1}}
+.snav{position:absolute;top:calc(50% - 21px);width:42px;height:42px;border:0;border-radius:50%;background:#fffffff2;box-shadow:0 2px 10px #0003;font-size:1.4rem;line-height:1;cursor:pointer;transition:opacity .2s}
+.snav.off{opacity:.2;pointer-events:none}
+.sdots{display:flex;justify-content:center;gap:6px;margin-top:20px}
+.sdots i{width:6px;height:6px;border-radius:3px;background:#d4d4d4;transition:all .3s}
+.sdots i.on{width:18px;background:#e05206}
+.shint{margin:10px 0 0;text-align:center;font-size:.78rem;color:#999;transition:opacity .4s}
+.spread.moved .shint{opacity:0}
+.zprev.wide .zst{width:100%;aspect-ratio:3/2}
 </style>
 </head>
 <body>
 <main>
-<nav><a href="#home">Home</a><a href="#consumed">Consumed</a><!-- Hidden for now: <a href="#projects">Projects</a><a href="#bookshelf">Bookshelf</a> --><a href="#studio" id="studio" hidden>Posts</a><a href="#write" id="write" hidden>Write</a></nav>
+<nav><a href="#home">Home</a><a href="#consumed">Consumed</a><a href="#scrapbook">Scrapbook</a><!-- Hidden for now: <a href="#projects">Projects</a><a href="#bookshelf">Bookshelf</a> --><a href="#studio" id="studio" hidden>Posts</a><a href="#write" id="write" hidden>Write</a></nav>
 <div id="view"></div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.5.0/dist/purify.min.js"></script>
@@ -347,7 +419,31 @@ const pic=(u,c)=>u&&/^(\/_blob\/|https:\/\/)/.test(u)?`<img class="${c}" src="${
 const normPh=g=>typeof g==="string"?{u:g,t:""}:{...g};
 const photo=(it,i,n)=>{const lines=String(it.t||"").split("\n").filter(x=>x.trim()).slice(0,4).map(l=>`<span>${esc(l)}</span>`).join("");
  return `<figure class="ph"><img src="${esc(it.u)}" alt="${esc(it.t||`Photo ${i+1} of ${n}`)}" loading="lazy">${lines?`<figcaption style="left:${+it.x||10}%;top:${+it.y||66}%;transform:rotate(${+it.r||0}deg)">${lines}</figcaption>`:""}</figure>`};
-const gallery=a=>{const l=(a||[]).map(normPh).filter(x=>/^(\/_blob\/|https:\/\/)/.test(x.u)).slice(0,5),n=l.length;if(!n)return"";
+const PENS=["#1e3a8a","#dc2626","#059669","#7c3aed","#ea580c","#db2777"], PAGES=["#fff1c9","#ffd9e2","#d6ecff","#d9f5e4","#eadcff","#ffe0c7"];
+const hex=c=>/^#[0-9a-f]{6}$/i.test(c||"")?c:"";
+const book=l=>{const n=l.length;
+ return `<div class="book" role="group" aria-roledescription="carousel" aria-label="Photo book, ${n} page${n>1?"s":""}" tabindex="0" data-n="${n}" data-i="0"><div class="stage">${l.map((it,i)=>{
+  const lines=String(it.t||"").split("\n").filter(x=>x.trim()).slice(0,4).map(x=>`<span>${esc(x)}</span>`).join("");
+  return `<section class="pg ${i?"wait":"cur"}" style="--bg:${hex(it.bg)||PAGES[i%PAGES.length]};--pen:${hex(it.c)||PENS[0]};--tilt:${i%2?1.1:-1.1}deg;z-index:${i?n-i:40}"${i?" inert":""} aria-label="Page ${i+1} of ${n}"><div class="frame"><img src="${esc(it.u)}" alt="${esc(it.t||`Photo ${i+1} of ${n}`)}" draggable="false"></div><p class="note" style="transform:rotate(${+it.r?Math.max(-3,Math.min(3,+it.r)):0}deg)">${lines}</p><span class="pn">${i+1}</span></section>`}).join("")}</div>${n>1?`<button type="button" class="nav prev" data-flip="-1" aria-label="Previous page">‹</button><button type="button" class="nav next" data-flip="1" aria-label="Next page">›</button><div class="dots">${l.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div><p class="hint">Swipe to turn the page</p>`:""}</div>`};
+function flip(bk,k){const n=+bk.dataset.n;k=Math.max(0,Math.min(n-1,k));bk.dataset.i=k;bk.classList.remove("dragging");
+ bk.querySelectorAll(".pg").forEach((p,j)=>{p.style.removeProperty("--r");p.style.removeProperty("--s");p.classList.remove("gone","cur","wait");p.classList.add(j<k?"gone":j===k?"cur":"wait");p.style.zIndex=j<k?60+j:j===k?40:n-j;p.toggleAttribute("inert",j!==k)});
+ bk.querySelectorAll(".dots i").forEach((d,j)=>d.classList.toggle("on",j===k))}
+let drag=null;
+document.addEventListener("pointerdown",ev=>{const bk=ev.target.closest(".book");if(!bk||ev.target.closest(".nav")||+bk.dataset.n<2)return;drag={bk,x:ev.clientX,y:ev.clientY,t:Date.now(),dir:0,id:ev.pointerId,w:bk.querySelector(".stage").clientWidth}});
+document.addEventListener("pointermove",ev=>{if(!drag)return;const dx=ev.clientX-drag.x,dy=ev.clientY-drag.y,bk=drag.bk,i=+bk.dataset.i,n=+bk.dataset.n;
+ if(!drag.dir){if(Math.abs(dx)<8&&Math.abs(dy)<8)return;if(Math.abs(dy)>Math.abs(dx)){drag=null;return}drag.dir=dx<0?1:-1;try{bk.setPointerCapture(drag.id)}catch{}bk.classList.add("dragging")}
+ const pgs=bk.querySelectorAll(".pg");
+ if(drag.dir===1&&i<n-1){const p=Math.max(0,Math.min(1,-dx/drag.w));drag.p=p;pgs[i].style.setProperty("--r",-p*105+"deg");pgs[i+1].style.setProperty("--s",.96+.04*p);pgs[i+1].style.filter=`brightness(${.94+.06*p})`}
+ else if(drag.dir===-1&&i>0){const p=Math.max(0,Math.min(1,dx/drag.w));drag.p=p;pgs[i-1].style.opacity=1;pgs[i-1].style.setProperty("--r",-(1-p)*105+"deg");pgs[i].style.setProperty("--s",1-.04*p)}
+ else drag.p=0},{passive:true});
+function endDrag(ev,cancel){if(!drag)return;const {bk,dir,t,x}=drag,i=+bk.dataset.i,dx=ev.clientX-x,fast=Math.abs(dx)/(Date.now()-t+1)>.45,p=drag.p||0;drag=null;
+ bk.querySelectorAll(".pg").forEach(el=>{el.style.opacity="";el.style.filter=""});
+ if(!dir){if(cancel||Math.abs(dx)>8)return;const r=bk.getBoundingClientRect(),f=(ev.clientX-r.left)/r.width;if(f>.62)flip(bk,i+1);else if(f<.38)flip(bk,i-1);return}
+ flip(bk,(p>.28||fast&&p>.04)?i+dir:i)}
+document.addEventListener("pointerup",ev=>endDrag(ev,false));document.addEventListener("pointercancel",ev=>endDrag(ev,true));
+document.addEventListener("click",ev=>{const b=ev.target.closest("[data-flip]");if(!b)return;const bk=b.closest(".book");flip(bk,+bk.dataset.i+Number(b.dataset.flip))});
+document.addEventListener("keydown",ev=>{const bk=ev.target.closest?.(".book");if(!bk)return;if(ev.key==="ArrowRight"){flip(bk,+bk.dataset.i+1);ev.preventDefault()}if(ev.key==="ArrowLeft"){flip(bk,+bk.dataset.i-1);ev.preventDefault()}});
+const gallery=(a,lay)=>{const l=(a||[]).map(normPh).filter(x=>/^(\/_blob\/|https:\/\/)/.test(x.u)).slice(0,5),n=l.length;if(!n)return"";if(lay==="book")return book(l);
  return `<div class="car"><div class="rail${n===1?" one":""}">${l.map((x,i)=>photo(x,i,n)).join("")}</div>${n>1?`<button type="button" class="nav prev" data-nav="-1" aria-label="Previous photo">‹</button><button type="button" class="nav next" data-nav="1" aria-label="Next photo">›</button><div class="dots">${l.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div>`:""}</div>`};
 document.addEventListener("scroll",ev=>{const r=ev.target;if(!r.classList?.contains("rail"))return;const k=[...r.children];
  let i=r.scrollLeft+r.clientWidth>=r.scrollWidth-2?k.length-1:k.reduce((b,c,n)=>Math.abs(c.offsetLeft-k[0].offsetLeft-r.scrollLeft)<Math.abs(k[b].offsetLeft-k[0].offsetLeft-r.scrollLeft)?n:b,0);
@@ -367,9 +463,9 @@ function carousels(html){
    if(ws.every(Boolean)&&urls.length===run.length){ws.forEach(w=>at.before(w));for(let k=i;k<=last;k++)kids[k].remove()}}
   i=last+1}
  return d.innerHTML}
-const article=e=>`<h1>${esc(e.title||"Untitled")}</h1><p class="meta"><span>${nice(e.date)}</span><span class="pill topic">${esc(e.topic)}</span></p>${pic(e.cover,"cover")}${gallery(e.gallery)}<div class="prose">${carousels(clean(e.html))}</div><p>${(e.tags||[]).map(t=>`<span class="chip">${esc(t)}</span>`).join(" ")}</p>`;
+const article=e=>`<h1>${esc(e.title||"Untitled")}</h1><p class="meta"><span>${nice(e.date)}</span><span class="pill topic">${esc(e.topic)}</span></p>${pic(e.cover,"cover")}${gallery(e.gallery,e.layout)}<div class="prose">${carousels(clean(e.html))}</div><p>${(e.tags||[]).map(t=>`<span class="chip">${esc(t)}</span>`).join(" ")}</p>`;
 const home=()=>`<h1>Febin Varghese</h1><p>This is my corner of the internet.</p>${essaysIn(live).length?timeline(essaysIn(live)):'<p>No posts yet.</p>'}`;
-const essaysIn=a=>a.filter(e=>!e.url), linksIn=a=>a.filter(e=>e.url);
+const essaysIn=a=>a.filter(e=>!e.url&&!e.book), linksIn=a=>a.filter(e=>e.url);
 let kind="essays";
 let shelf="all";
 const host=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch{return""}};
@@ -426,8 +522,9 @@ async function remove(btn,p,from){
  return mutate(btn,"Deleting…",()=>db.doc(from+"/"+p.id).delete(),"Post deleted");
 }
 function studio(){
- const tabs=`<div class="bar"><div class="seg" role="group" aria-label="Content type">${["essays","consumed"].map(k=>`<button type="button" class="b" data-kind="${k}" aria-pressed="${k===kind}">${k==="essays"?"Essays":"Consumed"}</button>`).join("")}</div></div>`;
+ const tabs=`<div class="bar"><div class="seg" role="group" aria-label="Content type">${["essays","consumed","scrapbook"].map(k=>`<button type="button" class="b" data-kind="${k}" aria-pressed="${k===kind}">${k==="essays"?"Essays":k==="consumed"?"Consumed":"Scrapbook"}</button>`).join("")}</div></div>`;
  if(kind==="consumed")return linkAdmin(tabs);
+ if(kind==="scrapbook")return bookAdmin(tabs);
  const all=[...essaysIn(drafts).map(p=>({...p,s:"Draft"})),...essaysIn(live).map(p=>({...p,s:"Published"}))].sort((a,b)=>String(b.updatedAt).localeCompare(String(a.updatedAt)));
  const rows=all.filter(p=>filter==="all"||p.s===filter);
  view.innerHTML=`<h1>Posts</h1>${tabs}<div class="bar head"><div class="seg" role="group" aria-label="Filter posts">${["all","Published","Draft"].map(f=>`<button class="b" data-f="${f}" aria-pressed="${f===filter}">${f==="all"?"All":f==="Draft"?"Drafts":f}</button>`).join("")}</div><a class="b go" href="#write">Create Post</a></div>`+
@@ -479,13 +576,13 @@ function dateField(input){
 function editor(id){
  const isLive=live.some(e=>e.id===id), from=id?(isLive?"posts":"drafts"):"";
  const p=work[id]||={title:"",excerpt:"",author:"",cover:"",topic:lists.topics[0],date:today(),html:"",...[...drafts,...live].find(e=>e.id===id)};
- p.tags=[...(p.tags||[])];p.gallery=[...(p.gallery||[])].map(normPh);
+ p.tags=[...(p.tags||[])];p.gallery=[...(p.gallery||[])].map(normPh);p.layout=p.layout==="book"?"book":"row";
  const key=id||(p.key||="p"+Date.now().toString(36));
  const tools=[["Text","formatBlock","p"],["Heading","formatBlock","h2"],["Subheading","formatBlock","h3"],["Bold","bold"],["Italic","italic"],["Quote","formatBlock","blockquote"],["List","insertUnorderedList"],["Numbered","insertOrderedList"],["Link","link"],["Image","image"]];
  const menu=(i,label)=>`<div class="menu" id="${i}"><button type="button" class="b" aria-haspopup="true">${label}</button><div class="pop"></div></div>`;
  view.innerHTML=`<input class="title" placeholder="Title" aria-label="Title">
  
- <div class="bar">${menu("topics","")}${menu("tags","")}<input class="b" type="date" aria-label="Date"><button type="button" class="b" id="cov">Cover image</button><button type="button" class="b" id="gal">Photos</button>${menu("acts","Actions")}</div><div id="covbox"></div><div class="thumbs" id="galbox"></div><div id="capbox"></div><input type="file" accept="image/*" multiple hidden id="gfile">
+ <div class="bar">${menu("topics","")}${menu("tags","")}<input class="b" type="date" aria-label="Date"><button type="button" class="b" id="cov">Cover image</button><button type="button" class="b" id="gal">Photos</button>${menu("acts","Actions")}</div><div id="covbox"></div><div class="seg" id="laybox" role="group" aria-label="Photo layout" hidden></div><div class="thumbs" id="galbox"></div><div id="capbox"></div><input type="file" accept="image/*" multiple hidden id="gfile">
  <div class="bar tools">${tools.map((t,i)=>`<button type="button" class="b" data-i="${i}">${t[0]}</button>`).join("")}<span id="linkbox" hidden><input class="b" placeholder="https://" aria-label="Link"> <button type="button" class="b">Add link</button></span><input type="file" accept="image/*" hidden id="sfile"></div>
  <div class="prose" contenteditable="true" role="textbox" aria-label="Post text"></div>`;
  const $=q=>view.querySelector(q), title=$(".title"), date=$("[type=date]"), body=$("[contenteditable]"), file=$("#sfile"), box=$("#linkbox"), act=$("#acts>button");
@@ -508,15 +605,18 @@ function editor(id){
  $("#cov").onclick=()=>pickFile(true);
  const gfile=$("#gfile"), rnd=(a,b)=>Math.round((a+Math.random()*(b-a))*10)/10, place=it=>{it.x=rnd(6,36);it.y=rnd(55,80);it.r=rnd(-3,3)};
  let sel=null;
- const drawCap=()=>{const it=p.gallery[sel];$("#capbox").innerHTML=it?`<div class="capedit"><div class="capprev">${photo(it,0,1)}</div><textarea class="field" maxlength="140" rows="3" placeholder="Words on this photo (optional). Use new lines for a staggered look."></textarea><div class="bar capacts"><button type="button" class="b ico" data-shuf aria-label="Shuffle position" title="Shuffle position"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button><button type="button" class="b ico" data-clr aria-label="Clear text" title="Clear text"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></button><button type="button" class="b ico" data-save aria-label="Save caption" title="Save caption"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l5 5L20 7"/></svg></button></div></div>`:"";
+ const drawCap=()=>{const it=p.gallery[sel];$("#capbox").innerHTML=it?`<div class="capedit"><div class="capprev">${photo(it,0,1)}</div><textarea class="field" maxlength="140" rows="3" placeholder="Words on this photo (optional). Use new lines for a staggered look."></textarea><div class="sw"><span>Pen</span>${PENS.map(h=>`<button type="button" class="dot${it.c===h?" on":""}" style="--c:${h}" data-pen="${h}" aria-label="Pen colour ${h}"></button>`).join("")}</div><div class="sw"><span>Page</span>${PAGES.map(h=>`<button type="button" class="dot${it.bg===h?" on":""}" style="--c:${h}" data-pg="${h}" aria-label="Page colour ${h}"></button>`).join("")}</div><div class="bar capacts"><button type="button" class="b ico" data-shuf aria-label="Shuffle position" title="Shuffle position"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button><button type="button" class="b ico" data-clr aria-label="Clear text" title="Clear text"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></button><button type="button" class="b ico" data-save aria-label="Save caption" title="Save caption"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l5 5L20 7"/></svg></button></div></div>`:"";
   const ta=$("#capbox textarea");if(ta)ta.value=it.t||""};
- const drawGal=()=>{$("#gal").textContent=`Photos ${p.gallery.length}/5`;if(sel!==null&&sel>=p.gallery.length)sel=p.gallery.length?p.gallery.length-1:null;
+ const drawLay=()=>{const lb=$("#laybox");lb.hidden=!p.gallery.length;lb.innerHTML=[["row","Swipe row"],["book","Photo book"]].map(a=>`<button type="button" class="b" data-lay="${a[0]}" aria-pressed="${p.layout===a[0]}">${a[1]}</button>`).join("")};
+ $("#laybox").onclick=ev=>{const b=ev.target.closest("[data-lay]");if(b){p.layout=b.dataset.lay;drawLay()}};
+ const drawGal=()=>{drawLay();$("#gal").textContent=`Photos ${p.gallery.length}/5`;if(sel!==null&&sel>=p.gallery.length)sel=p.gallery.length?p.gallery.length-1:null;
   $("#galbox").innerHTML=p.gallery.map((g,i)=>`<div class="th${i===sel?" on":""}" data-sel="${i}">${pic(g.u,"")}${g.t?'<i class="has">Aa</i>':""}<button type="button" class="b" data-gr="${i}" aria-label="Remove photo">×</button></div>`).join("");drawCap()};
  $("#gal").onclick=()=>assets?gfile.click():toast("Image upload isn’t available in this view.",true);
  $("#galbox").onclick=ev=>{const b=ev.target.closest("[data-gr]");if(b){p.gallery.splice(+b.dataset.gr,1);sel=null;return drawGal()}
   const t=ev.target.closest("[data-sel]");if(t){sel=+t.dataset.sel;drawGal()}};
  $("#capbox").oninput=ev=>{const it=p.gallery[sel];if(!it)return;it.t=ev.target.value;if(it.t.trim()&&it.x==null)place(it);$("#capbox .capprev").innerHTML=photo(it,0,1);const th=$(`#galbox [data-sel="${sel}"]`);if(th){th.querySelector(".has")?.remove();if(it.t.trim())th.insertAdjacentHTML("afterbegin",'<i class="has">Aa</i>')}};
  $("#capbox").onclick=ev=>{const it=p.gallery[sel];if(!it)return;
+  const sw=ev.target.closest("[data-pen],[data-pg]");if(sw){if(sw.dataset.pen)it.c=sw.dataset.pen;else it.bg=sw.dataset.pg;const ta=$("#capbox textarea").value;drawCap();$("#capbox textarea").value=ta;return}
   if(ev.target.closest("[data-shuf]")){place(it);const ta=$("#capbox textarea").value;drawCap();$("#capbox textarea").value=ta}
   if(ev.target.closest("[data-clr]")){it.t="";drawGal()}
   if(ev.target.closest("[data-save]")){sel=null;drawGal();toast(it.t.trim()?"Caption saved. Publish or save the post to keep it.":"No caption on this photo.")}};
@@ -537,10 +637,95 @@ function editor(id){
  $("#peek").onclick=()=>{keep();closeMenus();preview(p)};
  $("#del").onclick=async()=>{closeMenus();if(id&&!await remove(act,{...p,id},from))return;delete work[id];location.hash="studio"};
 }
+const ZIC=d=>`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+const ZPEN=ZIC("M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"), ZEYE=ZIC("M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6"), ZBIN=ZIC("M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"), ZSHUF=ZIC("M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5");
+const INKS=["#ffffff","#111111","#e24b3b","#f2c14e"], MARGINS=["#fbfaf7","#0b0b0b"], COVERS=["#0e0e0e","#4a1512","#2c1f17","#1d2a44"], ZLIM=12;
+const booksIn=a=>a.filter(e=>e.book);
+const zlines=(s,max)=>String(s||"").split("\n").filter(x=>x.trim()).slice(0,max).map(x=>`<span>${esc(x)}</span>`).join("");
+const zpage=(it,idx,n,cur)=>{const pen=hex(it.c)||INKS[0],bg=hex(it.bg)||MARGINS[0];
+ const ink=(it.t||it.q)?`<div class="ink" style="--fs:${Math.max(.6,Math.min(2,+it.s||1))};left:${Math.max(0,Math.min(70,+it.x||12))}%;top:${Math.max(0,Math.min(86,+it.y||58))}%;transform:rotate(${Math.max(-4,Math.min(4,+it.r||0))}deg)">${it.q?`<small class="pr">${zlines(it.q,3)}</small>`:""}${it.t?`<p class="pen">${zlines(it.t,5)}</p>`:""}</div>`:"";
+ return `<section class="pg zp ${cur?"cur":"wait"}" style="--bg:${bg};--pen:${pen};--shc:${pen===INKS[0]?"#0009":"transparent"};--ftc:${bg===MARGINS[1]?"#cfcfcf":"#555"};z-index:${cur?40:n-idx}"${cur?"":" inert"} aria-label="Page ${idx} of ${n-1}"><div class="zi"><img src="${esc(it.u)}" alt="${esc(it.t||`Page ${idx}`)}" draggable="false"></div>${ink}${it.f?`<span class="ft">${esc(it.f)}</span>`:""}</section>`};
+function zbook(b){const pgs=(b.pages||[]).filter(x=>/^(\/_blob\/|https:\/\/)/.test(x.u||"")).slice(0,ZLIM),n=pgs.length+1;
+ const cover=`<section class="pg cv cur" style="--cb:${hex(b.cover)||COVERS[0]};z-index:40" aria-label="Cover"><h2 class="cvt">${esc(b.title||"Untitled")}</h2>${b.subtitle?`<small class="cvs">${esc(b.subtitle)}</small>`:""}<small class="cvd">${esc(nice(b.date))}</small></section>`;
+ return `<div class="book zine" role="group" aria-roledescription="carousel" aria-label="${esc(b.title||"Scrapbook")}, ${n} pages" tabindex="0" data-n="${n}" data-i="0"><div class="stage">${cover}${pgs.map((it,i)=>zpage(it,i+1,n,false)).join("")}</div>${n>1?`<button type="button" class="nav prev" data-flip="-1" aria-label="Previous page">‹</button><button type="button" class="nav next" data-flip="1" aria-label="Next page">›</button><div class="dots">${Array.from({length:n},(_,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div><p class="hint">Swipe to open the book</p>`:""}</div>`}
+const backTo='<p class="back"><a href="#scrapbook"><span aria-hidden="true">←</span>All books</a></p>';
+function scrapbook(){const l=booksIn(live).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+ return `<h1>Scrapbook</h1><p>Photos, and the little notes that go with them.</p>`+(l.length?`<div class="shelf2">${l.map((b,i)=>`<a class="bk" href="#book-${esc(b.id)}" style="--cb:${hex(b.cover)||COVERS[0]};--tl:${i%2?1.6:-1.6}deg"><span class="bt">${esc(b.title||"Untitled")}</span><small>${esc(nice(b.date))}</small></a>`).join("")}</div>`:`<p>${ready?"No books yet.":"Loading…"}</p>`)}
+function bookAdmin(tabs){const l=booksIn(live).sort((a,b)=>String(b.updatedAt).localeCompare(String(a.updatedAt)));
+ view.innerHTML=`<h1>Posts</h1>${tabs}<div class="bar head"><span></span><a class="b go" href="#bedit-new">New book</a></div>`+(l.map(b=>{const k=(b.pages||[]).length;return `<div class="post">${pic((b.pages||[])[0]?.u,"thumb")||'<div class="thumb"></div>'}<div><strong>${esc(b.title||"Untitled")}</strong><br><small>${k} page${k===1?"":"s"}, ${nice(b.date)}</small></div><span class="acts"><a class="b ico" href="#bedit-${esc(b.id)}" aria-label="Edit" title="Edit">${ZPEN}</a><a class="b ico" href="#book-${esc(b.id)}" aria-label="View" title="View">${ZEYE}</a><button type="button" class="b ico del" data-del="${esc(b.id)}" aria-label="Delete" title="Delete">${ZBIN}</button></span></div>`}).join("")||`<p>${ready?"No books yet. Create your first one.":"Loading…"}</p>`);
+ view.onclick=async ev=>{const b=ev.target.closest("button");if(!b)return;const d=b.dataset;if(d.kind){kind=d.kind;return studio()}
+  if(d.del){const x=l.find(y=>y.id===d.del);if(x&&await remove(b,x,"posts"))show()}}}
+function beditor(id){
+ const found=id==="new"?null:booksIn(live).find(x=>x.id===id), wk="b"+id;
+ if(id!=="new"&&!found&&!work[wk]){view.innerHTML='<p>Loading book…</p>';return}
+ const p=work[wk]||={title:"",subtitle:"",date:today(),cover:COVERS[0],pages:[],book:true,topic:"Scrapbook",...found};
+ p.pages=(p.pages||[]).map(x=>({...x}));
+ const key=id==="new"?(p.key||="b"+Date.now().toString(36)):id, from=id==="new"?"":"posts";
+ view.innerHTML=`<input class="title" placeholder="Book title" aria-label="Book title" maxlength="60"><input class="field" id="bsub" placeholder="Small line under the title (optional)" aria-label="Subtitle" maxlength="60">
+ <div class="bar"><input class="b" type="date" id="bd" aria-label="Date"><button type="button" class="b" id="badd">Add photos</button><button type="button" class="b ico" id="bprev" aria-label="Preview" title="Preview">${ZEYE}</button><button type="button" class="b ico del" id="bdel" aria-label="Delete book" title="Delete book">${ZBIN}</button><button type="button" class="b go" id="bsave">Save book</button></div>
+ <div class="sw" id="bcov"><span>Cover</span>${COVERS.map(h=>`<button type="button" class="dot" style="--c:${h}" data-cv="${h}" aria-label="Cover colour ${h}"></button>`).join("")}</div>
+ <input type="file" accept="image/*" multiple hidden id="bfile"><div class="thumbs" id="bthumbs"></div><div id="bpage"></div>`;
+ const $=q=>view.querySelector(q), title=$(".title"), sub=$("#bsub"), date=$("#bd");let sel=p.pages.length?0:null;
+ title.value=p.title||"";sub.value=p.subtitle||"";date.value=p.date;dateField(date);
+ const keep=()=>Object.assign(p,{title:title.value,subtitle:sub.value,date:date.value||today()});
+ const rnd=(a,b)=>Math.round((a+Math.random()*(b-a))*10)/10, place=it=>{it.x=rnd(6,40);it.y=rnd(36,66);it.r=rnd(-3,3)};
+ const drawTop=()=>{$("#badd").textContent=`Add photos ${p.pages.length}/${ZLIM}`;$("#bcov").querySelectorAll(".dot").forEach(d=>d.classList.toggle("on",d.dataset.cv===(hex(p.cover)||COVERS[0])))};
+ const drawThumbs=()=>{$("#bthumbs").innerHTML=p.pages.map((g,i)=>`<div class="th${i===sel?" on":""}" data-sel="${i}">${pic(g.u,"")}<button type="button" class="b" data-gr="${i}" aria-label="Remove page">×</button><span class="mv"><button type="button" data-mv="-1" aria-label="Move earlier">‹</button><button type="button" data-mv="1" aria-label="Move later">›</button></span></div>`).join("")};
+ const drawPrev=()=>{const it=p.pages[sel];const st=$("#bpage .zst");if(it&&st){const w=WIDE.matches;st.parentElement.classList.toggle("wide",w);st.innerHTML=w?zsp(it,sel).replace('class="sp"','class="sp on"'):zpage(it,1,2,true)}};
+ const drawPage=()=>{const it=p.pages[sel];if(!it){$("#bpage").innerHTML="";return}
+  $("#bpage").innerHTML=`<div class="zprev"><div class="zst"></div></div><textarea class="field" id="zt" rows="3" maxlength="420" placeholder="Handwritten note (optional). A blank line starts a new paragraph on the desktop spread." aria-label="Handwritten note"></textarea><input class="field" id="zq" maxlength="120" placeholder="Small printed line, like a question (optional)" aria-label="Printed line"><input class="field" id="zf" maxlength="60" placeholder="Tiny caption at the bottom (optional)" aria-label="Footer caption">
+  <div class="sw"><span>Pen</span>${INKS.map(h=>`<button type="button" class="dot${(hex(it.c)||INKS[0])===h?" on":""}" style="--c:${h}" data-ink="${h}" aria-label="Pen colour ${h}"></button>`).join("")}</div><div class="sw"><span>Page</span>${MARGINS.map(h=>`<button type="button" class="dot${(hex(it.bg)||MARGINS[0])===h?" on":""}" style="--c:${h}" data-mg="${h}" aria-label="Page colour ${h}"></button>`).join("")}</div><div class="bar capacts"><button type="button" class="b" data-fs="-1" aria-label="Smaller writing" title="Smaller writing">A−</button><button type="button" class="b" data-fs="1" aria-label="Larger writing" title="Larger writing">A+</button><button type="button" class="b ico" data-shuf aria-label="Move the writing" title="Move the writing">${ZSHUF}</button></div>`;
+  $("#zt").value=it.t||"";$("#zq").value=it.q||"";$("#zf").value=it.f||"";drawPrev()};
+ const drawAll=()=>{if(sel!==null&&sel>=p.pages.length)sel=p.pages.length?p.pages.length-1:null;drawTop();drawThumbs();drawPage()};
+ view.oninput=ev=>{keep();const it=p.pages[sel],t=ev.target;if(!it)return;
+  if(t.id==="zt"){it.t=t.value}else if(t.id==="zq"){it.q=t.value}else if(t.id==="zf"){it.f=t.value}else return;
+  if((it.t||it.q)&&it.x==null)place(it);drawPrev()};
+ view.onclick=ev=>{const d=ev.target.closest("button")?.dataset||{},th=ev.target.closest("[data-sel]"),it=p.pages[sel];
+  if(d.cv){p.cover=d.cv;return drawTop()}
+  if(d.gr!==undefined){p.pages.splice(+d.gr,1);return drawAll()}
+  if(d.mv!==undefined){const i=+th.dataset.sel,j=i+Number(d.mv);if(j<0||j>=p.pages.length)return;[p.pages[i],p.pages[j]]=[p.pages[j],p.pages[i]];sel=j;return drawAll()}
+  if(d.ink&&it){it.c=d.ink;return drawPage()}
+  if(d.mg&&it){it.bg=d.mg;return drawPage()}
+  if(d.fs&&it){it.s=Math.max(.6,Math.min(2,Math.round(((+it.s||1)+.15*d.fs)*100)/100));return drawPrev()}
+  if(d.shuf!==undefined&&it){place(it);return drawPrev()}
+  if(th){sel=+th.dataset.sel;drawAll()}};
+ $("#badd").onclick=()=>{if(!assets)return toast("Image upload isn’t available in this view.",true);if(p.pages.length>=ZLIM)return toast(`A book can have up to ${ZLIM} photos.`,true);$("#bfile").click()};
+ $("#bfile").onchange=async()=>{const fs=[...$("#bfile").files],room=ZLIM-p.pages.length;$("#bfile").value="";if(!fs.length)return;
+  toast(fs.length>room?`Only ${room} more fit, adding the first ${room}…`:"Uploading photos…");const first=p.pages.length;
+  try{for(const f of fs.slice(0,room)){const {url}=await assets.upload(f);p.pages.push({u:url,t:"",q:"",f:"",c:INKS[0],bg:MARGINS[0]})}toast("Photos added")}catch(e){toast("Upload failed: "+e.message,true)}
+  if(p.pages.length>first)sel=first;drawAll()};
+ $("#bprev").onclick=()=>{keep();const d=modal(zview(p));if(WIDE.matches)d.style.width="min(1100px,calc(100% - 32px))";button(d,"Close preview","",()=>d.close())};
+ $("#bsave").onclick=async ev=>{const btn=ev.currentTarget;keep();
+  if(!p.title.trim())return toast("Add a book title.",true);if(!p.pages.length)return toast("Add at least one photo.",true);
+  const item={...p,pages:p.pages.map(x=>({...x}))};
+  if(await mutate(btn,"Saving…",()=>put(item,key,"posts",from),id==="new"?"Book published":"Book updated")){delete work[wk];kind="scrapbook";location.hash="studio"}};
+ $("#bdel").onclick=async ev=>{if(id==="new"){delete work[wk];kind="scrapbook";location.hash="studio";return}
+  if(await remove(ev.currentTarget,{...p,id},"posts")){delete work[wk];kind="scrapbook";location.hash="studio"}};
+ drawAll();
+}
+const WIDE=matchMedia("(min-width:900px)");
+const zhw=s=>String(s||"").split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean).slice(0,6).map(x=>`<p>${esc(x).replace(/\n/g,"<br>")}</p>`).join("");
+const zsp=(it,i)=>{const pen=hex(it.c)||INKS[0],bg=hex(it.bg)||MARGINS[0],dark=bg===MARGINS[1],ink=!dark&&pen===INKS[0]?INKS[1]:dark&&pen===INKS[1]?INKS[0]:pen,fs=Math.max(.6,Math.min(2,+it.s||1));
+  return `<div class="sp" style="--bg:${bg};--ink:${ink};--ftc:${dark?"#cfcfcf":"#555"};--fs:${fs}" aria-label="Pages ${i*2+1} and ${i*2+2}"><div class="sl" data-sf="-1"><figure class="ph"><img src="${esc(it.u)}" alt="${esc(it.t||`Photo ${i+1}`)}" draggable="false"></figure></div><div class="sr" data-sf="1"><div class="hw">${zhw(it.t)}</div>${it.q?`<small class="pr">${esc(it.q)}</small>`:""}${it.f?`<span class="ft">${esc(it.f)}</span>`:""}</div></div>`};
+function zspread(b){const pgs=(b.pages||[]).filter(x=>/^(\/_blob\/|https:\/\/)/.test(x.u||"")).slice(0,ZLIM),n=pgs.length+1;
+ const cover=`<div class="sp cov on" style="--cb:${hex(b.cover)||COVERS[0]}"><div class="zcv" data-sf="1"><h2 class="cvt">${esc(b.title||"Untitled")}</h2>${b.subtitle?`<small class="cvs">${esc(b.subtitle)}</small>`:""}<small class="cvd">${esc(nice(b.date))}</small></div></div>`;
+ const sp=pgs.map((it,i)=>zsp(it,i)).join("");
+ return `<div class="spread" role="group" aria-roledescription="carousel" aria-label="${esc(b.title||"Scrapbook")}" tabindex="0" data-n="${n}" data-i="0"><div class="sb">${cover}${sp}</div>${n>1?`<button type="button" class="snav off" data-sf="-1" style="left:-54px" aria-label="Previous pages">‹</button><button type="button" class="snav" data-sf="1" style="right:-54px" aria-label="Next pages">›</button><div class="sdots">${Array.from({length:n},(_,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div><p class="shint">Click a page or use ← → to turn</p>`:""}</div>`}
+const zview=b=>WIDE.matches?zspread(b):zbook(b);
+function zgo(el,d){const n=+el.dataset.n,i=+el.dataset.i,j=Math.max(0,Math.min(n-1,i+d));if(j===i)return;el.dataset.i=j;el.classList.add("moved");
+ el.querySelectorAll(".sp").forEach((s,x)=>{s.classList.remove("on","fwd","bck");if(x===j)s.classList.add("on",d>0?"fwd":"bck")});
+ el.querySelectorAll(".sdots i").forEach((x,y)=>x.classList.toggle("on",y===j));
+ el.querySelector(".snav[data-sf='-1']")?.classList.toggle("off",j===0);el.querySelector(".snav[data-sf='1']")?.classList.toggle("off",j===n-1)}
+document.addEventListener("click",e=>{const t=e.target.closest(".spread [data-sf]");if(t)zgo(t.closest(".spread"),+t.dataset.sf)});
+document.addEventListener("keydown",e=>{if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight")return;const a=document.activeElement;if(a&&(/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||a.isContentEditable))return;const el=[...document.querySelectorAll(".spread")].pop();if(el)zgo(el,e.key==="ArrowRight"?1:-1)});
+WIDE.addEventListener("change",()=>{if(location.hash.startsWith("#book-"))show()});
 function show(){
  const key=location.hash.slice(1), e=essaysIn(live).find(x=>x.id===key);
  view.oninput=view.onclick=null;
- if(key==="consumed")view.innerHTML=consumed();
+ if(key==="scrapbook")view.innerHTML=scrapbook();
+ else if(key.startsWith("book-")){const b=booksIn(live).find(x=>x.id===key.slice(5));view.innerHTML=b?zview(b)+backTo:`<p>${ready?"That book isn’t here.":"Loading…"}</p>`+backTo}
+ else if(admin&&key.startsWith("bedit-"))beditor(key.slice(6));
+ else if(key==="consumed")view.innerHTML=consumed();
  else if(admin&&key==="studio")studio();
  else if(admin&&key==="write")editor("");
  else if(admin&&key.startsWith("edit-")){const id=key.slice(5);
@@ -574,7 +759,7 @@ let idle;
 addEventListener("scroll",ev=>{const c=(ev.target.classList?ev.target:document.documentElement).classList;c.add("scrolling");clearTimeout(idle);idle=setTimeout(()=>c.remove("scrolling"),900)},{capture:true,passive:true});
 </script>
 <script>
-function markNav(){const k=location.hash.slice(1), at=k==="consumed"||k==="write"?k:k==="studio"||k.startsWith("edit-")?"studio":"home";
+function markNav(){const k=location.hash.slice(1), at=k==="consumed"||k==="write"?k:k==="scrapbook"||k.startsWith("book-")?"scrapbook":k==="studio"||k.startsWith("edit-")||k.startsWith("bedit-")?"studio":"home";
  document.querySelectorAll("nav a").forEach(a=>a.getAttribute("href")==="#"+at?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"))}
 addEventListener("hashchange",markNav);markNav();
 </script>
