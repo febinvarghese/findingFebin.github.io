@@ -81,7 +81,7 @@ dialog[open]{animation:rise .22s}dialog::backdrop{background:#22232666}
 .toast.bad{background:#b3261e}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}}
 @keyframes spin{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition:none!important}.eye .lid{animation:none}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition:none!important}.eye .lid,.eye .pupil{animation:none}}
 .field{display:block;box-sizing:border-box;width:100%;margin-top:12px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;color:var(--ink);resize:vertical}
 .cover{display:block;width:100%;max-height:300px;object-fit:cover;border-radius:12px;margin:16px 0}
 .coverwrap{position:relative;margin:16px 0}.coverwrap .cover{margin:0}
@@ -211,8 +211,10 @@ a.row[target]::after{content:none}a.row[target] em{display:block;font-size:.82re
 .pill.views{margin-left:auto;background:#e8f3ff;color:#0a6fd6;animation:rise .4s}
 .eye{width:18px;height:18px;overflow:visible}
 .eye .lid{transform-origin:12px 12px;animation:blink 5s infinite}
-.eye .pupil{transform:translate(var(--x,0px),var(--y,0px));transition:transform .3s ease}
-@keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+.eye .pupil{transform-box:fill-box;transform-origin:center;animation:glance 9s ease-in-out infinite;transition:scale .25s ease}
+.pill.views:hover .pupil{scale:1.3}
+@keyframes glance{0%,16%{transform:translateX(0)}22%,36%{transform:translateX(-2.4px)}42%,56%{transform:translateX(0)}62%,76%{transform:translateX(2.4px)}82%,100%{transform:translateX(0)}}
+@keyframes blink{0%,90%,100%{transform:scaleY(1)}93%{transform:scaleY(.08)}96%{transform:scaleY(1)}98%{transform:scaleY(.08)}}
 </style>
 </head>
 <body>
@@ -298,14 +300,6 @@ document.addEventListener("click",ev=>{
 // After signing up at goatcounter.com, put your site code between the quotes, e.g. "febin"
 const GOATCOUNTER="febinvarghese";
 const views=p=>GOATCOUNTER?fetch(`https://${GOATCOUNTER}.goatcounter.com/counter/${encodeURIComponent(p)}.json`).then(r=>r.ok?r.json():{}).then(j=>j.count||"").catch(()=>""):Promise.resolve("");
-function eyeLife(svg){
- if(!svg||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
- const pup=svg.querySelector(".pupil");let last=0;
- const look=(x,y)=>{pup.style.setProperty("--x",x+"px");pup.style.setProperty("--y",y+"px")};
- const move=ev=>{last=Date.now();const r=svg.getBoundingClientRect(),dx=ev.clientX-(r.left+r.width/2),dy=ev.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy)||1,k=Math.min(2.4,d/40);look(dx/d*k,dy/d*k*.6)};
- addEventListener("pointermove",move,{passive:true});
- const t=setInterval(()=>{if(!svg.isConnected){clearInterval(t);removeEventListener("pointermove",move);return}
-  if(Date.now()-last>2500)look([-2.4,0,2.4,0][Math.floor(Math.random()*4)],0)},1800)}
 function track(){const k=location.hash.slice(1);
  if(!GOATCOUNTER||localStorage.getItem("gh")||/^(studio|write|admin|logout|edit-)/.test(k))return;
  window.goatcounter?.count?.({path:"/"+(k||"home"),title:document.title})}
@@ -479,7 +473,7 @@ function show(){
  else if(admin&&key.startsWith("edit-")){const id=key.slice(5);
   if(work[id]||[...drafts,...live].some(x=>x.id===id))editor(id);else view.innerHTML='<p>Loading post…</p><p><a href="#studio">Back to posts</a></p>'}
  else if(e){view.innerHTML=article(e)+'<p class="back"><a href="#home"><span aria-hidden="true">←</span>All essays</a></p>';
-  views("/"+e.id).then(c=>{const m=view.querySelector(".meta");if(c&&m&&!m.querySelector(".views")){m.insertAdjacentHTML("beforeend",`<span class="pill views" title="${c} view${c==="1"?"":"s"}" aria-label="${c} view${c==="1"?"":"s"}"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><g class="lid"><path d="M2 12C4.500 7.500 8 5.500 12 5.500s7.500 2 10 6.500c-2.500 4.500-6 6.500-10 6.500S4.500 16.500 2 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle class="pupil" cx="12" cy="12" r="3.200" fill="currentColor"/></g></svg>${c}</span>`);eyeLife(m.querySelector(".eye"))}})}
+  views("/"+e.id).then(c=>{const m=view.querySelector(".meta");if(c&&m&&!m.querySelector(".views")){m.insertAdjacentHTML("beforeend",`<span class="pill views" title="${c} view${c==="1"?"":"s"}" aria-label="${c} view${c==="1"?"":"s"}"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><g class="lid"><path d="M2 12C4.500 7.500 8 5.500 12 5.500s7.500 2 10 6.500c-2.500 4.500-6 6.500-10 6.500S4.500 16.500 2 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle class="pupil" cx="12" cy="12" r="3.200" fill="currentColor"/></g></svg>${c}</span>`)}})}
  else if(Object.hasOwn(pages,key))view.innerHTML=`<h1>${pages[key][0]}</h1>${paras(pages[key][1])}`;
  else view.innerHTML=home();
 }
