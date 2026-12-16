@@ -288,7 +288,7 @@ document.addEventListener("click",ev=>{
  closed[open?"delete":"add"](b.dataset.k);
 });
 // After signing up at goatcounter.com, put your site code between the quotes, e.g. "febin"
-const GOATCOUNTER="";
+const GOATCOUNTER="febinvarghese";
 const views=p=>GOATCOUNTER?fetch(`https://${GOATCOUNTER}.goatcounter.com/counter/${encodeURIComponent(p)}.json`).then(r=>r.ok?r.json():{}).then(j=>j.count||"").catch(()=>""):Promise.resolve("");
 function track(){const k=location.hash.slice(1);
  if(!GOATCOUNTER||localStorage.getItem("gh")||/^(studio|write|admin|logout|edit-)/.test(k))return;
