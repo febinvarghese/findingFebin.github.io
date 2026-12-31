@@ -453,6 +453,19 @@ dialog.bkfull::backdrop{background:#fff}
 .badge.Private svg,.pill.priv svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .pill.priv{display:inline-flex;align-items:center;gap:5px;background:#f0edff;color:#5b3fd6}
 .lk{width:.8em;height:.8em;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;vertical-align:-.05em;margin-left:6px;opacity:.55}
+
+.pill.like{margin-left:auto;border:0;cursor:pointer;font:inherit;font-size:.8rem;font-weight:500;background:#fff0f3;color:#e0245e;transition:background .2s;animation:rise .4s}
+.pill.like:hover{background:#ffe2ea;filter:none}
+.pill.like .h{position:relative;display:inline-flex}
+.pill.like svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;transition:fill .2s}
+.pill.like.on svg{fill:currentColor}
+.pill.like .n:empty{display:none}
+.pill.like.burst svg{animation:likepop .5s cubic-bezier(.3,1.6,.5,1)}
+.pill.like.burst .h::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid currentColor;animation:likering .5s ease-out forwards;pointer-events:none}
+@keyframes likepop{0%{transform:scale(1)}25%{transform:scale(.75)}60%{transform:scale(1.3)}100%{transform:scale(1)}}
+@keyframes likering{from{transform:scale(.3);opacity:.8}to{transform:scale(1.5);opacity:0}}
+.meta .like~.views{margin-left:0}
+@media (prefers-reduced-motion:reduce){.pill.like.burst svg,.pill.like.burst .h::after{animation:none}}
 </style>
 </head>
 <body>
@@ -1216,6 +1229,20 @@ function editor(id){
  $("#peek").onclick=()=>{keep();closeMenus();preview(p)};
  $("#del").onclick=async()=>{closeMenus();if(id&&!await remove(act,{...p,id},from))return;delete work[id];location.hash="studio"};
 }
+
+/* likes: one per reader per post. The browser remembers what you liked; on the live site each like is
+   also sent to GoatCounter as an event, and the total is read back the same way as views. */
+const likesMine=()=>{try{return JSON.parse(localStorage.getItem("likes")||"{}")}catch{return{}}};
+const likeTotal=id=>(typeof GOATCOUNTER!=="undefined"&&GOATCOUNTER?views("like-"+id):Promise.resolve("")).then(c=>parseInt(String(c).replace(/\D/g,""))||0);
+function likeWire(m,e){
+ m.insertAdjacentHTML("beforeend",`<button type="button" class="pill like"><span class="h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3s-7.4-4.5-9.5-9.2C1.1 7.9 3.1 4.6 6.6 4.6c2.1 0 3.9 1.2 5.4 3.1 1.5-1.9 3.3-3.1 5.4-3.1 3.5 0 5.5 3.3 4.1 6.5-2.1 4.7-9.5 9.2-9.5 9.2z"/></svg></span><span class="n"></span></button>`);
+ const b=m.querySelector(".like"),n=b.querySelector(".n"),id=e.id;let base=0;
+ const paint=()=>{const mine=likesMine()[id],c=Math.max(base,mine||0);n.textContent=c||"";b.classList.toggle("on",!!mine);
+  b.title=b.ariaLabel=(mine?"You liked this":"Like this post")+(c?` · ${c} like${c===1?"":"s"}`:"")};
+ paint();likeTotal(id).then(c=>{base=c;if(b.isConnected)paint()});
+ b.onclick=()=>{const L=likesMine();b.classList.remove("burst");void b.offsetWidth;b.classList.add("burst");if(L[id])return;
+  L[id]=base+1;try{localStorage.setItem("likes",JSON.stringify(L))}catch{}paint();
+  window.goatcounter?.count?.({path:"like-"+id,title:"Like: "+(e.title||id),event:true})}}
 function show(){
  window.privUp=false;
  const key=location.hash.slice(1), e=essaysIn(live).find(x=>x.id===key);
@@ -1226,6 +1253,7 @@ function show(){
  else if(admin&&key.startsWith("edit-")){const id=key.slice(5);
   if(work[id]||[...drafts,...live].some(x=>x.id===id))editor(id);else view.innerHTML='<p>Loading post…</p><p><a href="#studio">Back to posts</a></p>'}
  else if(e){view.innerHTML=article(e)+'<p class="back"><a href="#home"><span aria-hidden="true">←</span>All essays</a></p>';
+  if(e.vis!=="private"&&view.querySelector(".meta"))likeWire(view.querySelector(".meta"),e);
   views("/"+e.id).then(c=>{const m=view.querySelector(".meta");if(c&&m&&!m.querySelector(".views")){m.insertAdjacentHTML("beforeend",`<span class="pill views" title="${c} view${c==="1"?"":"s"}" aria-label="${c} view${c==="1"?"":"s"}"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><g class="lid"><path d="M2 12C4.500 7.500 8 5.500 12 5.500s7.500 2 10 6.500c-2.500 4.500-6 6.500-10 6.500S4.500 16.500 2 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle class="pupil" cx="12" cy="12" r="3.200" fill="currentColor"/></g></svg><span class="n">${c}</span></span>`);
    const pill=m.querySelector(".views"),path="/"+e.id,n=pill.querySelector(".n");
     const tick=()=>{if(!pill.isConnected||document.hidden)return;views(path).then(v=>{if(v&&pill.isConnected&&n.textContent!==v){n.textContent=v;pill.title=pill.ariaLabel=v+" view"+(v==="1"?"":"s");pill.classList.remove("bump");void pill.offsetWidth;pill.classList.add("bump")}})};
