@@ -466,11 +466,52 @@ dialog.bkfull::backdrop{background:#fff}
 @keyframes likering{from{transform:scale(.3);opacity:.8}to{transform:scale(1.5);opacity:0}}
 .meta .like~.views{margin-left:0}
 @media (prefers-reduced-motion:reduce){.pill.like.burst svg,.pill.like.burst .h::after{animation:none}}
+
+.diary h1{margin-bottom:4px}
+.dsub{display:flex;align-items:center;gap:6px;margin:0 0 28px;color:var(--soft);font-size:.85rem}
+.dsub svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.dgrid{display:grid;grid-template-columns:1fr;gap:32px}
+.dcal{box-sizing:border-box;width:100%;max-width:400px;user-select:none;padding:16px 14px 14px;border-radius:18px;background:#fafafb}
+.dcalh{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:.95rem}
+.dcalnav{width:32px;height:32px;border:0;border-radius:50%;background:none;font:inherit;font-size:1.2rem;color:var(--ink);cursor:pointer}
+.dcalnav:hover{background:#f2f4ff;color:var(--link)}.dcalnav:disabled{opacity:.25;cursor:default;background:none}
+.dcalw,.dcald{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.dcalw span{font-size:.72rem;color:var(--soft);padding-bottom:4px}
+.dcald button{position:relative;width:38px;height:38px;margin:0 auto;padding:0;border:0;border-radius:50%;background:none;font:inherit;font-size:.85rem;color:var(--ink);cursor:pointer;transition:background .15s,color .15s}
+.dcald button:hover:not(:disabled){background:#f2f4ff}
+.dcald button:disabled{color:#c9cad0;cursor:default}
+.dcald button.has::after{content:"";position:absolute;left:50%;bottom:5px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--link)}
+.dcald button.today{box-shadow:inset 0 0 0 1.5px var(--link);color:var(--link);font-weight:600}
+.dcald button.sel{background:var(--link);color:#fff;font-weight:600}
+.dcald button.sel::after{background:#fff}
+.dcount{margin:12px 0 0;font-size:.8rem;color:var(--soft)}
+.denth{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px}
+.denth h2{margin:0;font-size:1.15rem;font-weight:600}
+.dstat{font-size:.78rem;color:var(--soft);white-space:nowrap}
+.dph{margin-bottom:14px}
+.dph .b{display:inline-flex;align-items:center;gap:7px}
+.dph svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.dph figure{position:relative;margin:0}
+.dph img{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:14px}
+.dph .ico{position:absolute;top:10px;right:10px;width:34px;height:34px;display:grid;place-items:center;border:0;border-radius:50%;background:#ffffffe6;color:var(--ink);cursor:pointer;box-shadow:0 2px 8px #0002}
+.dph .ico:hover{color:#d92d20}
+#dtx{display:block;box-sizing:border-box;width:100%;min-height:180px;padding:0;border:0;outline:none;resize:none;background:none;font:inherit;font-size:1.05rem;line-height:1.75;color:var(--ink)}
+#dtx::placeholder{color:#b4b5bb}
+.dlist{margin-top:48px}
+.dlist h3{margin:0 0 10px;font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.drow{display:flex;align-items:center;gap:16px;width:100%;padding:10px 12px;margin:0 -12px;border:0;border-radius:12px;background:none;font:inherit;text-align:left;color:var(--ink);cursor:pointer;box-sizing:content-box}
+.drow:hover,.drow.sel{background:#f5f6ff}
+.drow .dd{display:flex;flex-direction:column;align-items:center;width:38px;flex:none;font-size:.7rem;color:var(--soft);text-transform:uppercase;letter-spacing:.04em}
+.drow .dd b{font-size:1.2rem;color:var(--ink);letter-spacing:0;font-weight:600;line-height:1.1}
+.drow .dl{display:flex;flex-direction:column;min-width:0;flex:1}
+.drow .dw{font-size:.75rem;color:var(--soft)}
+.drow .dx{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.drow img{width:44px;height:44px;object-fit:cover;border-radius:8px;flex:none}
 </style>
 </head>
 <body>
 <main>
-<nav><a href="#home">Home</a><a href="#consumed">Consumed</a><!-- Hidden for now: <a href="#projects">Projects</a><a href="#bookshelf">Bookshelf</a> --><a href="#studio" id="studio" hidden>Posts</a><a href="#write" id="write" hidden>Write</a></nav>
+<nav><a href="#home">Home</a><a href="#consumed">Consumed</a><!-- Hidden for now: <a href="#projects">Projects</a><a href="#bookshelf">Bookshelf</a> --><a href="#diary" id="diarytab" hidden>Diary</a><a href="#studio" id="studio" hidden>Posts</a><a href="#write" id="write" hidden>Write</a></nav>
 <div id="view"></div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.5.0/dist/purify.min.js"></script>
@@ -490,6 +531,9 @@ const mkRepo=async()=>{const r=await fetch("https://api.github.com/user/repos",{
  if(!r.ok)throw new Error(NOPRIV);await new Promise(z=>setTimeout(z,2000))};
 const putP=async(path,body)=>{const go=()=>api(path,{method:"PUT",body},pbase).catch(e=>{if(/40[34]/.test(e.message))return null;throw e});
  let r=await go();if(!r){await mkRepo();r=await go()}if(!r)throw new Error(NOPRIV);return r};
+let ddata=null;
+async function pullD(){if(!token){ddata={};return}let f;try{f=await api("/contents/diary.json",{},pbase)}catch{f=null}if(!f){ddata={};return}
+ ddata=JSON.parse(dec(f.content||(await api("/git/blobs/"+f.sha,{},pbase)).content)).days||{};return f.sha}
 async function pullP(){if(!token)return;let f;try{f=await api("/contents/data.json",{},pbase)}catch{f=null}if(!f){pdata={};return}
  pdata=JSON.parse(dec(f.content||(await api("/git/blobs/"+f.sha,{},pbase)).content)).posts||{};return f.sha}
 /* photos of private posts can't be loaded by a plain <img>; fetch them with the token and show a local copy */
@@ -525,13 +569,15 @@ async function pull(){
  if(!token){const r=await fetch("data.json?t="+Date.now());if(!r.ok)throw new Error("data.json is missing");data=await r.json();return}
  const f=await api("/contents/data.json");if(!f)return;
  data=JSON.parse(dec(f.content||(await api("/git/blobs/"+f.sha)).content));return f.sha}
-const store=c=>c==="drafts"?drafts:c==="private"?pdata:(data[c]||={});
+const store=c=>c==="drafts"?drafts:c==="private"?pdata:c==="diary"?(ddata||={}):(data[c]||={});
 const docSnap=(c,id)=>{const v=store(c)[id];return{id,exists:!!v,data:()=>structuredClone(v),metadata:{fromCache:false}}};
 const snap=s=>s.id?docSnap(s.c,s.id):{docs:Object.keys(store(s.c)).map(id=>docSnap(s.c,id))};
 const emit=()=>subs.forEach(s=>s.cb(snap(s)));
 function write(c,change){
  const job=queue.then(async()=>{
   if(c==="drafts"){change(drafts);localStorage.setItem("drafts",JSON.stringify(drafts))}
+  else if(c==="diary"){const sha=await pullD(),was=JSON.stringify(ddata);change(ddata);
+   if(JSON.stringify(ddata)!==was)await putP("/contents/diary.json",JSON.stringify({message:"Update diary",sha,content:enc(new TextEncoder().encode(JSON.stringify({days:ddata},null,1)))}))}
   else if(c==="private"){const sha=await pullP(),was=JSON.stringify(pdata);change(pdata);
    if(JSON.stringify(pdata)!==was)await putP("/contents/data.json",JSON.stringify({message:"Update private posts",sha,content:enc(new TextEncoder().encode(JSON.stringify({posts:pdata},null,1)))}))}
   else{const sha=await pull(),was=JSON.stringify(data);change(store(c));if(JSON.stringify(data)!==was){
@@ -539,9 +585,9 @@ function write(c,change){
    if(!r)throw new Error("No permission to write to the repository")}}
   emit()});
  queue=job.catch(()=>{});return job}
-const listen=(c,id)=>(cb,fail)=>{const s={c,id,cb};subs.push(s);ready.then(()=>cb(snap(s)),fail)};
+const listen=(c,id)=>(cb,fail)=>{const s={c,id,cb};subs.push(s);ready.then(()=>c==="diary"&&!ddata?pullD().catch(()=>{ddata={}}):0).then(()=>cb(snap(s)),fail)};
 const db={collection:c=>({onSnapshot:listen(c)}),doc:path=>{const [c,id]=path.split("/");return{
- get:async()=>{if(c==="private")await pullP();else if(c!=="drafts")await pull();return docSnap(c,id)},
+ get:async()=>{if(c==="diary")await pullD();else if(c==="private")await pullP();else if(c!=="drafts")await pull();return docSnap(c,id)},
  set:async v=>{v=JSON.parse(unblob(JSON.stringify(v)));if(token&&(c==="private"||c==="posts"))v=await moveImgs(v,c==="private",id);return write(c,o=>o[id]=v)},update:v=>write(c,o=>o[id]={...o[id],...v}),delete:()=>write(c,o=>delete o[id]),
  onSnapshot:listen(c,id)}}};
 const assets={upload:async file=>{const name=Date.now()+"-"+file.name.replace(/[^\w.-]/g,"-");
@@ -1243,12 +1289,59 @@ function likeWire(m,e){
  b.onclick=()=>{const L=likesMine();b.classList.remove("burst");void b.offsetWidth;b.classList.add("burst");if(L[id])return;
   L[id]=base+1;try{localStorage.setItem("likes",JSON.stringify(L))}catch{}paint();
   window.goatcounter?.count?.({path:"like-"+id,title:"Like: "+(e.title||id),event:true})}}
+
+/* ---------- Diary: one note (and an optional photo) per day, only for the owner ---------- */
+let dSel=today(), dMon=today().slice(0,7), dAll={}, dSub=false, dBuf=null, dTimer=0;
+const dKey=d=>d, dFmt=(d,o)=>new Date(d+"T12:00").toLocaleDateString("en-GB",o);
+const dStat=t=>{const s=view.querySelector(".dstat");if(s)s.textContent=t};
+async function dSave(){clearTimeout(dTimer);const b=dBuf;if(!b||!b.dirty)return;b.dirty=false;dStat("Saving…");
+ const v={date:b.date,text:b.text,photo:b.photo||"",updatedAt:now()},empty=!v.text.trim()&&!v.photo;
+ try{if(empty){if(dAll[b.date])await db.doc("diary/"+b.date).delete();delete dAll[b.date]}else{await db.doc("diary/"+b.date).set(v);dAll[b.date]=v}
+  if(dBuf===b)dStat(empty?"":"Saved");dCal();dList()}catch(e){b.dirty=true;dStat("Not saved");toast("Couldn’t save the diary: "+e.message,true)}}
+window.dFlush=()=>{if(dBuf?.dirty)dSave()};
+addEventListener("visibilitychange",()=>{if(document.hidden)window.dFlush()});
+addEventListener("beforeunload",ev=>{if(dBuf?.dirty){dSave();ev.preventDefault()}});
+function dCal(){const box=view.querySelector(".dcal");if(!box)return;const [y,m]=dMon.split("-").map(Number),first=new Date(y,m-1,1),days=new Date(y,m,0).getDate(),lead=(first.getDay()+6)%7,t=today();
+ let h="";for(let i=0;i<lead;i++)h+="<span></span>";
+ for(let d=1;d<=days;d++){const k=`${dMon}-${String(d).padStart(2,"0")}`,e=dAll[k];
+  h+=`<button type="button" data-day="${k}" class="${[e?"has":"",e?.photo?"ph":"",k===t?"today":"",k===dSel?"sel":""].join(" ")}"${k>t?" disabled":""} aria-label="${dFmt(k,{weekday:"long",day:"numeric",month:"long"})}${e?", written":""}">${d}</button>`}
+ const n=Object.keys(dAll).filter(k=>k.startsWith(dMon)).length;
+ box.innerHTML=`<div class="dcalh"><button type="button" class="dcalnav" data-m="-1" aria-label="Previous month">‹</button><b>${first.toLocaleDateString("en-GB",{month:"long",year:"numeric"})}</b><button type="button" class="dcalnav" data-m="1" aria-label="Next month"${dMon>=t.slice(0,7)?" disabled":""}>›</button></div>
+ <div class="dcalw">${["M","T","W","T","F","S","S"].map(x=>`<span>${x}</span>`).join("")}</div><div class="dcald">${h}</div>
+ <p class="dcount">${n?`${n} ${n===1?"day":"days"} written this month`:"Nothing written this month yet"}</p>`}
+function dEntry(){const box=view.querySelector(".dent");if(!box)return;const e=dAll[dSel]||{};
+ dBuf={date:dSel,text:e.text||"",photo:e.photo||"",dirty:false};
+ box.innerHTML=`<div class="denth"><h2>${dFmt(dSel,{weekday:"long",day:"numeric",month:"long",year:"numeric"})}</h2><span class="dstat" aria-live="polite">${e.updatedAt?"Saved":""}</span></div>
+  <div class="dph">${dBuf.photo?`<figure><img src="${esc(dBuf.photo)}" alt="Photo for this day"><button type="button" class="ico" id="drm" aria-label="Remove photo" title="Remove photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button></figure>`:`<button type="button" class="b" id="dadd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Add a photo</button>`}</div>
+  <textarea id="dtx" rows="6" placeholder="${dSel===today()?"How was today?":"What happened this day?"}" aria-label="Diary entry"></textarea>
+  <input type="file" id="dfile" accept="image/*" hidden>`;
+ const tx=box.querySelector("#dtx"),grow=()=>{tx.style.height="auto";tx.style.height=Math.max(180,tx.scrollHeight+2)+"px"};
+ tx.value=dBuf.text;grow();
+ tx.oninput=()=>{dBuf.text=tx.value;dBuf.dirty=true;grow();dStat("Editing…");clearTimeout(dTimer);dTimer=setTimeout(dSave,2500)};
+ tx.onblur=()=>window.dFlush();
+ const f=box.querySelector("#dfile");box.querySelector("#dadd")&&(box.querySelector("#dadd").onclick=()=>{if(!assets)return toast("Photo upload isn’t available here.",true);f.click()});
+ f.onchange=async()=>{const file=f.files[0];f.value="";if(!file)return;const b=dBuf;toast("Uploading photo…");window.privUp=true;
+  try{const {url}=await assets.upload(file);b.photo=url;b.dirty=true;await dSave();if(dBuf===b)dEntry();toast("Photo added")}catch(e){toast("Upload failed: "+e.message,true)}finally{window.privUp=false}};
+ const rm=box.querySelector("#drm");if(rm)rm.onclick=async()=>{dBuf.photo="";dBuf.dirty=true;await dSave();dEntry()}}
+function dList(){const box=view.querySelector(".dlist");if(!box)return;const ks=Object.keys(dAll).sort().reverse().slice(0,20);
+ box.innerHTML=ks.length?`<h3>Recent days</h3>`+ks.map(k=>{const e=dAll[k],line=(e.text||"").trim().split(/\n/)[0];
+  return `<button type="button" class="drow${k===dSel?" sel":""}" data-day="${k}"><span class="dd"><b>${dFmt(k,{day:"numeric"})}</b>${dFmt(k,{month:"short"})}</span><span class="dl"><span class="dw">${dFmt(k,{weekday:"long",year:"numeric"})}</span><span class="dx">${esc(line)||(e.photo?"Photo":"")}</span></span>${e.photo?`<img src="${esc(e.photo)}" alt="">`:""}</button>`}).join(""):""}
+function dGo(k){window.dFlush();dSel=k;dMon=k.slice(0,7);dCal();dEntry();dList()}
+function diary(){
+ view.innerHTML=`<div class="diary"><h1>Diary</h1><p class="dsub"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Only you can see this</p>
+  <div class="dgrid"><section class="dcal" aria-label="Calendar"></section><section class="dent"></section></div><section class="dlist"></section></div>`;
+ view.querySelector(".diary").onclick=ev=>{const d=ev.target.closest("[data-day]");if(d&&!d.disabled)return dGo(d.dataset.day);
+  const m=ev.target.closest("[data-m]");if(m&&!m.disabled){const [y,mo]=dMon.split("-").map(Number),n=new Date(y,mo-1+ +m.dataset.m,1);dMon=n.toLocaleDateString("en-CA").slice(0,7);dCal()}};
+ dCal();dEntry();dList();
+ if(!dSub&&db){dSub=true;db.collection("diary").onSnapshot(s=>{const all={};s.docs.forEach(d=>all[d.id]=d.data());dAll=all;
+  if(location.hash!=="#diary")return;dCal();dList();if(!dBuf?.dirty&&document.activeElement?.id!=="dtx")dEntry()},e=>toast("Couldn’t load the diary: "+e.message,true))}}
 function show(){
- window.privUp=false;
+ window.dFlush?.();window.privUp=false;
  const key=location.hash.slice(1), e=essaysIn(live).find(x=>x.id===key);
  view.oninput=view.onclick=null;
  if(key==="consumed")view.innerHTML=consumed();
  else if(admin&&key==="studio")studio();
+ else if(admin&&key==="diary")diary();
  else if(admin&&key==="write")editor("");
  else if(admin&&key.startsWith("edit-")){const id=key.slice(5);
   if(work[id]||[...drafts,...live].some(x=>x.id===id))editor(id);else view.innerHTML='<p>Loading post…</p><p><a href="#studio">Back to posts</a></p>'}
@@ -1282,7 +1375,7 @@ var LOCKI='<svg class="lk" viewBox="0 0 24 24" role="img" aria-label="Private"><
  if(!window.claude?.use)return;
  const user=await claude.use("user"); db=privDb(await claude.use("db")); assets=await claude.use("assets");
  admin=!!(await user?.canEdit());
- document.getElementById("studio").hidden=document.getElementById("write").hidden=!admin;
+ document.getElementById("studio").hidden=document.getElementById("write").hidden=document.getElementById("diarytab").hidden=!admin;
  show();
  const refresh=()=>{if(!view.querySelector(".title,[data-dirty]"))show()};
  const read=s=>s.docs.map(d=>({...d.data(),id:d.id})).filter(e=>/^\d{4}-\d\d-\d\d$/.test(e.date));
@@ -1297,7 +1390,7 @@ let idle;
 addEventListener("scroll",ev=>{const c=(ev.target.classList?ev.target:document.documentElement).classList;c.add("scrolling");clearTimeout(idle);idle=setTimeout(()=>c.remove("scrolling"),900)},{capture:true,passive:true});
 </script>
 <script>
-function markNav(){const k=location.hash.slice(1), at=k==="consumed"||k==="write"?k:k==="studio"||k.startsWith("edit-")?"studio":"home";
+function markNav(){const k=location.hash.slice(1), at=k==="consumed"||k==="write"||k==="diary"?k:k==="studio"||k.startsWith("edit-")?"studio":"home";
  document.querySelectorAll("nav a").forEach(a=>a.getAttribute("href")==="#"+at?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"))}
 addEventListener("hashchange",markNav);markNav();
 </script>
